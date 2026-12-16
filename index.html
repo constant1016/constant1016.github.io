@@ -554,6 +554,8 @@ footer .fl2,footer .fl2 .en{color:#B8C2D1;font-size:13px}footer .sep{color:#C5A0
 #about .ab-chand .arch::before{inset:-8px -8px 28px}
 }
 
+/* hide the other language's label in product cards */
+body[data-lang="zh"] #products .en.tg-label,body[data-lang="en"] #products .zh.tg-label{display:none}
 /* product photos flush with card edges */
 #products .pimg{object-fit:cover;background:none;aspect-ratio:16/9}
 </style>
