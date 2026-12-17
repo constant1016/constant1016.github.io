@@ -607,6 +607,52 @@ body[data-lang="zh"] #products .en.tg-label,body[data-lang="en"] #products .zh.t
 }
 @media(max-width:820px){#about .pbr{display:none}#about .ab-pt{padding-bottom:0}}
 </style>
+<style id="mobile-fixes">
+/* ===== Mobile layout fixes ===== */
+@media(max-width:800px){
+  .bar{flex-wrap:wrap;row-gap:2px}
+  .bar .logo{display:block;order:1;flex:1 1 0;min-width:0;font-size:.82rem;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .rt{order:2}
+  .bar nav{order:3;flex:0 0 100%;width:100%;min-width:0;-webkit-overflow-scrolling:touch}
+  html{scroll-padding-top:calc(112px + env(safe-area-inset-top,0px))}
+  #hero{padding-top:128px}
+}
+
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+img,video,canvas{max-width:100%}
+#about,#markets,#hero{overflow-x:clip}
+/* grids: never let a column be wider than the screen */
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.mk-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.mk-grid>*,.two>*,.pres>*,.cgrid>*,.ab-intro>*,.ab-palace>*,.adv>*,.mcov>*,.grid>*{min-width:0}
+/* long bilingual labels may wrap instead of being cut */
+.chip,.tg,.tags .tg,.ab-chips span,.certs div,.certs .cap,.brands span,.card,.card h3,.card p,.mk-g,.mk-note,.ct li,.ddm a,.stats>*{overflow-wrap:anywhere;word-break:normal}
+@media(max-width:700px){
+  .mk-grid{grid-template-columns:minmax(0,1fr)}
+  .ab-tag{white-space:normal;max-width:calc(100% - 32px)}
+  .advl b .zh{white-space:normal;font-size:clamp(1.15rem,5.4vw,1.5rem)}
+  .ddm{max-width:calc(100vw - 24px)}
+  .ddm a{white-space:normal;padding:12px 18px}
+  .chip:has(.iso){max-width:100%}
+  .ab-chips{column-gap:16px !important}
+}
+@media(max-width:480px){
+  section{padding:56px 16px}
+  .bar{padding:8px 12px;gap:8px}
+  nav a,.ddb{font-size:.92rem;padding:8px 10px}
+  h2{font-size:clamp(1.45rem,6.4vw,1.8rem)}
+  #hero h1 .cn{font-size:clamp(3rem,15vw,4.4rem)}
+  .stats{gap:18px 28px;margin:28px 0}
+  .stats b{font-size:2.1rem}
+  .card{padding:20px}
+  .cta{padding:22px 18px}
+  .brands{gap:12px 16px;font-size:1.2rem}
+  .certs{gap:10px}
+  .certs div{padding:10px}
+  .qr{width:min(180px,100%);height:auto;aspect-ratio:1}
+}
+</style>
 </head>
 <body data-lang="zh">
 <header><div class="bar">
