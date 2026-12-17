@@ -691,6 +691,147 @@ img,video,canvas{max-width:100%}
   footer .fl2,footer .fl2 a{overflow-wrap:anywhere}
 }
 </style>
+<style id="mobile-polish">
+/* ===== 手機版美化：字距 / 字級 / 排版（僅 ≤768px，電腦版不受影響）===== */
+@media (max-width:768px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-size:15.5px;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased;line-break:strict;overflow-wrap:break-word}
+  .zh{letter-spacing:.04em}
+  .en{letter-spacing:.005em;line-height:1.7;font-size:.9em}
+  p{margin:0 0 .9em}
+  p,.card p,.mk-g p{text-wrap:pretty}
+
+  /* 區塊間距 */
+  section{padding:60px 18px}
+  .wrap{width:100%}
+
+  /* 標題層級 */
+  .k{font-size:.74rem;letter-spacing:.16em;margin-bottom:8px;line-height:1.5}
+  h2{font-size:clamp(1.5rem,6.4vw,1.8rem);line-height:1.4;letter-spacing:.04em;margin:0 0 .7em;text-wrap:balance}
+  h2 .en{letter-spacing:0;line-height:1.3;font-size:.86em;margin-top:.3em}
+  h3{line-height:1.4;letter-spacing:.04em}
+  .card h3{font-size:1.14rem;margin:10px 0 8px}
+  .card h3 .en{font-size:.82em;letter-spacing:0}
+
+  /* 導覽列 */
+  nav a,.ddb{font-size:.9rem;letter-spacing:.06em;padding:8px 11px}
+  .logo{letter-spacing:.06em}
+
+  /* 首頁 Hero */
+  #hero{padding:132px 20px 64px;min-height:auto}
+  #hero h1{line-height:1.2;letter-spacing:.06em;margin-bottom:.5em}
+  #hero h1 .cn{font-size:clamp(2.5rem,12.5vw,3.4rem);letter-spacing:.08em;line-height:1.2}
+  #hero h1 .enm{font-size:.74rem;letter-spacing:.2em;line-height:1.5;margin-top:12px}
+  #hero .sub{font-size:1.02rem;line-height:1.6;letter-spacing:.06em;margin:0 0 .8em}
+  #hero .sub .en{font-size:.82rem;font-weight:400;line-height:1.55}
+  #hero .herotxt>p:not(.k):not(.sub){font-size:.96rem;line-height:1.95;letter-spacing:.05em;max-width:34em;margin-left:auto;margin-right:auto}
+  #hero .herotxt>p .en{font-size:.86rem;line-height:1.65}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:30px 0 32px;text-align:center}
+  .stats>div{font-size:.8rem;letter-spacing:.06em;line-height:1.4;padding:0 2px}
+  .stats>div .en{font-size:.72rem;letter-spacing:0;line-height:1.3}
+  .stats b{font-size:1.95rem;margin-bottom:4px;letter-spacing:.01em}
+  .btn{padding:13px 32px;font-size:.98rem;letter-spacing:.12em;min-height:48px;line-height:1.5}
+
+  /* 產品卡片 */
+  .grid{gap:18px;margin-top:26px}
+  .card{padding:20px 18px;border-radius:14px}
+  .card p{font-size:.94rem;line-height:1.85;letter-spacing:.04em}
+  .card p.en{font-size:.84rem;line-height:1.7;letter-spacing:.005em}
+  .ico{font-size:1.5rem;line-height:1}
+  .pimg{border-radius:10px;margin-bottom:12px}
+  .tags{gap:7px 6px;margin-top:10px}
+  .tags .tg{padding:3px 11px;font-size:.82rem;line-height:1.55;letter-spacing:.03em}
+  .tags.en .tg{letter-spacing:0;font-size:.78rem}
+  .tg-label{margin-top:16px;font-size:.74rem;letter-spacing:.14em;line-height:1.5}
+
+  /* 全球版圖 */
+  .mk-g{margin-top:28px}
+  .mk-g h3{font-size:1.08rem}
+  .mk-g p{font-size:.94rem;line-height:1.8}
+  .flags{gap:8px;margin-top:14px}
+  .chip{padding:5px 12px 5px 6px;font-size:.86rem;letter-spacing:.03em;line-height:1.4}
+  .mk-note{margin-top:32px;padding:14px 16px;font-size:.92rem;line-height:1.85;letter-spacing:.03em}
+  .mk-note b{font-size:.92rem;letter-spacing:.1em}
+
+  /* 服務優勢 */
+  .advl{margin-top:20px}
+  .advl li{padding:18px 0;gap:14px;align-items:flex-start}
+  .advl .n{font-size:2.1rem;min-width:1.6em;line-height:1.1}
+  .advl b{line-height:1.5}
+  .advl b .zh{white-space:normal;font-size:clamp(1.05rem,4.8vw,1.25rem);letter-spacing:.05em}
+  .advl b .en{font-size:1rem;letter-spacing:0}
+  .advl .sub{font-size:.9rem;line-height:1.8;letter-spacing:.04em;margin-top:6px}
+
+  /* 認證 */
+  .certs .cap .abbr{letter-spacing:.02em}
+  .certs .cap .desc,.certs .cap .desc .zh{letter-spacing:.03em}
+  .certs .cap .desc .en{letter-spacing:0}
+
+  /* 關於我們 */
+  .ab-lead{font-size:1.02rem;line-height:1.9}
+  .ab-quote{margin:22px 0;padding:16px 18px;font-size:1.15rem;letter-spacing:.14em;line-height:1.6}
+  .ab-quote .sub{display:block;font-size:.66rem;letter-spacing:.14em;margin-top:6px;line-height:1.4;opacity:.8}
+  .ab-chips{gap:10px}
+  .ab-chips>span{padding:9px 8px;font-size:.84rem;letter-spacing:.03em;line-height:1.45}
+  .ab-cta{font-size:.94rem;letter-spacing:.06em;line-height:1.6}
+  .ab-pt h3{font-size:1.4rem}
+
+  /* 圖庫 */
+  .gal{gap:10px;margin:24px 0}
+  .gal figcaption{font-size:.84rem;letter-spacing:.08em;padding:18px 10px 8px}
+  .mcov .mc-text h3{font-size:1.12rem}
+  .mcov p{font-size:.94rem;line-height:1.85;letter-spacing:.04em}
+  .mcov p.en{font-size:.84rem}
+
+  /* 經營理念 */
+  .num{font-size:2rem;line-height:1.1}
+  .vsub{font-size:.7rem;letter-spacing:.16em;margin:-2px 0 10px}
+
+  /* 董事長 */
+  .pres{gap:34px}
+  #president blockquote,.pres blockquote{font-size:1.08rem;line-height:1.85;letter-spacing:.05em}
+  #president blockquote .en,.pres blockquote .en{font-size:.92rem;letter-spacing:0;line-height:1.7}
+  .pres p{font-size:.95rem;line-height:1.95;letter-spacing:.04em}
+  .pres .en p{font-size:.86rem;line-height:1.75;letter-spacing:.005em}
+  .pfig figcaption{text-align:center}
+  .pfig figcaption small{font-size:.8rem;letter-spacing:.06em;line-height:1.5}
+
+  /* 聯絡我們 */
+  .ct2{padding:4px 16px;border-radius:18px}
+  .ct2 li{gap:14px;padding:15px 0}
+  .ct2 li>div{font-size:.96rem;line-height:1.6;letter-spacing:.03em}
+  .ct2 b,.ct2 b.gd{font-size:.7rem;letter-spacing:.14em}
+  #cf{padding:20px 16px;border-radius:18px}
+  #cf input,#cf textarea{font-size:16px;padding:14px 16px;margin-bottom:14px;letter-spacing:.03em}
+  #cf textarea{height:130px}
+  .fbtn{padding:16px 20px;font-size:.96rem;letter-spacing:.1em}
+  .fnote{font-size:.78rem;line-height:1.75;letter-spacing:.03em}
+  .fnote .en{font-size:.74rem;letter-spacing:0}
+  .cta{padding:22px 18px}
+
+  /* 頁尾 */
+  footer{padding:28px 18px calc(28px + env(safe-area-inset-bottom,0px));font-size:.78rem;line-height:1.9;letter-spacing:.03em}
+  footer .fl2{margin-top:6px}
+  footer .sep{display:inline-block;margin:0 3px;opacity:.55}
+
+  /* 彈窗 */
+  .mbox{padding:24px 20px}
+  .mbox h3{font-size:1.2rem}
+  .mbox p{font-size:.92rem;line-height:1.8}
+}
+
+/* 超小螢幕（≤380px，如 iPhone SE）微調 */
+@media (max-width:380px){
+  body{font-size:15px}
+  section{padding:52px 16px}
+  h2{font-size:1.42rem}
+  #hero h1 .cn{font-size:2.35rem;letter-spacing:.05em}
+  .stats b{font-size:1.7rem}
+  .stats>div{font-size:.74rem}
+  .ab-chips{grid-template-columns:1fr}
+  .tags .tg{font-size:.8rem;padding:3px 9px}
+}
+</style>
 </head>
 <body data-lang="zh">
 <header><div class="bar">
