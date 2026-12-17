@@ -900,6 +900,39 @@ img,video,canvas{max-width:100%}
   .fdot{display:none}
 }
 </style>
+<style id="mobile-fixes-5">
+/* ===== 手機版第五輪修正（僅 ≤768px，電腦版不受影響）===== */
+@media (max-width:768px){
+  /* 1. 首頁標題：「續發」/「國際貿易」兩行 */
+  #hero h1 .mb{display:inline}
+  #hero h1 .cn{white-space:normal;font-size:clamp(2.7rem,15vw,3.8rem);line-height:1.2;letter-spacing:.1em;text-indent:0;padding-left:.1em}
+
+  /* 2. 說明文字行距縮小 */
+  #hero .herotxt>p:not(.k):not(.sub){line-height:1.5 !important}
+  #hero .sub{line-height:1.45 !important}
+  #products .wrap>p.zh,#markets .wrap>p.zh,#brands .wrap>p.zh{line-height:1.5 !important}
+  #products .wrap>p.en,#markets .wrap>p.en,#brands .wrap>p.en{line-height:1.42 !important}
+  .card p,.mk-g p,#values .card p,.mcov p{line-height:1.5 !important}
+  .card p.en,.mk-g p.en,#values .card p.en,.mcov p.en{line-height:1.42 !important}
+  .mk-note{line-height:1.55 !important}
+  .advl .sub,.advl .sub .zh,.advl .sub .en{line-height:1.5 !important}
+  .certs .cap .desc,.certs .cap .desc .zh,.certs .cap .desc .en{line-height:1.35 !important}
+  #about .ab-text p,#about .ab-lead,#about .ab-pt p,#about .ab-pt p.zh,#about .ab-pt p.en{line-height:1.5 !important}
+  #about .ab-text p.en,#about .ab-pt p.en{line-height:1.42 !important}
+  .pres .zh p,.pres .en p,.pres p{line-height:1.5 !important}
+  .pres .en p{line-height:1.42 !important}
+  .fnote,.fnote .zh,.fnote .en{line-height:1.5 !important}
+  .mbox p{line-height:1.5 !important}
+
+  /* 3. 董事長引言：固定 3 行 */
+  #president blockquote,.pres blockquote{padding:40px 14px 30px 14px}
+  body[data-lang="zh"] #president blockquote .zh{white-space:nowrap;font-size:clamp(.9rem,4.5vw,1.15rem);line-height:1.7;letter-spacing:.03em}
+
+  /* 4. 表單說明：依容器寬度自動縮放，兩句各一行、不超出版面 */
+  .fnote{container-type:inline-size}
+  .fnote .zh{white-space:nowrap;font-size:min(.78rem,4.2cqw);letter-spacing:0}
+}
+</style>
 </head>
 <body data-lang="zh">
 <header><div class="bar">
@@ -1045,7 +1078,6 @@ img,video,canvas{max-width:100%}
 
 <footer>
 <div class="fl1">© 2026 <span class="zh">續發國際貿易有限公司<span class="fdot"> · </span><br class="mb"></span>Constant Fortune International Co., Ltd.<br class="mb"> All Rights Reserved.</div>
-<div class="fl2"><span class="zh">台灣彰化縣彰化市埔西街 85 號 <span class="sep">｜</span><br class="mb"> 統編：86828417 <span class="sep">｜</span><br class="mb"> TEL：<a href="tel:+88647112199">+886-4-7112199</a> <span class="sep">｜</span><br class="mb"> <a href="mailto:jinny99@ms45.hinet.net">jinny99@ms45.hinet.net</a></span><span class="en">No. 85 Puxi St., Changhua City, Taiwan <span class="sep">|</span><br class="mb"> Business ID: 86828417 <span class="sep">|</span><br class="mb"> TEL: <a href="tel:+88647112199">+886-4-7112199</a> <span class="sep">|</span><br class="mb"> <a href="mailto:jinny99@ms45.hinet.net">jinny99@ms45.hinet.net</a></span></div>
 </footer>
 <div class="mdl" id="catm" role="dialog" aria-modal="true" aria-labelledby="catt" hidden><div class="mbox"><button class="mx" id="catx" type="button" aria-label="Close">×</button><h3 id="catt"><span class="zh">索取電子型錄</span><span class="en">Request Our E-Catalog</span></h3><p class="zh">請輸入您的 Email，我們會將電子型錄連結寄給您。</p><p class="en">Enter your email and we will send you the e-catalog link.</p><form id="catf" novalidate><input id="cate" type="email" placeholder="Email *" aria-label="Email" autocomplete="email"><p id="cater" role="alert"></p><button class="msub" type="submit"><span class="zh">送出索取</span><span class="en">Submit Request</span></button></form><div id="catok" hidden><p class="zh">已為您開啟 Email 程式，請按「傳送」完成索取。若沒有自動開啟，請點下方連結，或直接寄信至 constant1016@gmail.com 並附上您的 Email。</p><p class="en">Your email app should now be open. Press Send to complete the request. If it did not open, use the link below or write to constant1016@gmail.com with your email address.</p><a class="msub" id="catre" href="mailto:constant1016@gmail.com"><span class="zh">重新開啟 Email</span><span class="en">Reopen Email</span></a></div></div></div>
 <div class="fab">
