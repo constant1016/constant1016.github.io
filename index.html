@@ -1281,5 +1281,31 @@ body[data-lang="zh"] .fnote .zh{white-space:nowrap !important;font-size:min(.84r
 .fnote .zh .mb{display:inline !important}
 }
 </style>
+<script>
+/* 僅手機版（≤768px）：實測字寬，超出版面就逐步縮小，保證不溢出；電腦版會清除設定、不受影響 */
+(function(){
+var SEL=['#president blockquote .zh','.fnote .zh'];
+function fitOne(el){
+el.style.removeProperty('font-size');
+if(window.innerWidth>768)return;
+var box=el.closest('blockquote,.fnote');if(!box)return;
+var cs=getComputedStyle(box);
+var avail=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+if(avail<=0)return;
+var size=parseFloat(getComputedStyle(el).fontSize),min=8,n=0;
+function w(){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width}
+if(!w())return;
+while(w()>avail&&size>min&&n<60){size-=0.5;el.style.setProperty('font-size',size+'px','important');n++}
+}
+function run(){SEL.forEach(function(s){document.querySelectorAll(s).forEach(fitOne)})}
+var t;function later(){clearTimeout(t);t=setTimeout(run,60)}
+run();
+window.addEventListener('resize',later);
+window.addEventListener('orientationchange',later);
+window.addEventListener('load',run);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(run)}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',later)});
+})();
+</script>
 </body>
 </html>
