@@ -1270,5 +1270,16 @@ fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
 if(window.ResizeObserver){try{new ResizeObserver(fit).observe(h)}catch(e){}}
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}})();
 </script>
+<style id="fit-text-1">
+/* 僅手機版（≤768px）：董事長引言與表單說明字體縮小至版面內；電腦版不受影響 */
+@media (max-width:768px){
+#president blockquote{container-type:inline-size}
+body[data-lang="zh"] #president blockquote .zh{white-space:nowrap !important;font-size:min(1.45rem,7.6cqw) !important;letter-spacing:.02em !important;line-height:1.75 !important}
+#president blockquote .zh .mb{display:inline !important}
+.fnote{container-type:inline-size}
+body[data-lang="zh"] .fnote .zh{white-space:nowrap !important;font-size:min(.84rem,4.1cqw) !important;letter-spacing:0 !important}
+.fnote .zh .mb{display:inline !important}
+}
+</style>
 </body>
 </html>
