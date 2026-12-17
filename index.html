@@ -953,6 +953,24 @@ img,video,canvas{max-width:100%}
   footer .fl1{font-size:11.5px !important;line-height:1.5 !important;letter-spacing:0 !important}
 }
 </style>
+<style id="mobile-fixes-7">
+/* ===== 手機版第七輪修正（僅 ≤768px，電腦版不受影響）===== */
+@media (max-width:768px){
+  /* 1. 首頁「續發／國際貿易」行距縮小 */
+  #hero h1 .cn{line-height:1.05;padding-bottom:.04em}
+  #hero h1 .cn>br.mb{display:none}
+  #hero h1 .cn2{display:block;white-space:nowrap;font-size:.62em;line-height:1.1;letter-spacing:.06em;margin-top:.03em}
+
+  /* 2. 英文名稱分兩行：Constant Fortune / International Co., Ltd. */
+  #hero h1 .enm{white-space:nowrap;font-size:clamp(.62rem,3.3vw,.78rem);letter-spacing:.14em;line-height:1.5;margin-top:12px}
+
+  /* 3. 董事長引言：文字不超出版面，上下引號不壓到字 */
+  #president blockquote,.pres blockquote{container-type:inline-size;padding:46px 14px 50px 14px}
+  #president blockquote::before,.pres blockquote::before{left:14px;top:2px;font-size:3rem;line-height:1}
+  #president blockquote::after{right:14px;top:auto;bottom:-2px;height:48px;font-size:3rem;line-height:1}
+  body[data-lang="zh"] #president blockquote .zh{white-space:nowrap !important;font-size:min(1.05rem,calc((100vw - 110px)/14.6)) !important;font-size:min(1.05rem,calc(100cqw/14.6)) !important;line-height:1.6 !important;letter-spacing:0 !important}
+}
+</style>
 </head>
 <body data-lang="zh">
 <header><div class="bar">
@@ -971,7 +989,7 @@ img,video,canvas{max-width:100%}
 
 <section id="hero"><div class="herobg" aria-hidden="true"></div><div class="wrap herogrid"><div class="herotxt">
 <p class="k"><span class="zh">台灣彰化 · Est. 1992</span><span class="en">Changhua, Taiwan · Est. 1992</span></p>
-<h1><span class="cn">續發<br class="mb"><span class="cn2">國際貿易</span></span><span class="enm">Constant Fortune International</span></h1>
+<h1><span class="cn">續發<br class="mb"><span class="cn2">國際貿易</span></span><span class="enm">Constant Fortune <br class="mb">International<span class="mb"> Co., Ltd.</span></span></h1>
 <p class="sub"><span class="zh">彰化專業鞋材 · <br class="mb">機能布料外銷供應商</span><span class="en">Co., Ltd. · Shoe Materials Supplier &amp; Footwear Components Manufacturer in Taiwan</span></p>
 <p><span class="zh">立足台灣彰化，深耕鞋材與機能布料三十餘年，成為國際知名品牌信賴的供應鏈夥伴。</span><span class="en">Rooted in Changhua, Taiwan — over thirty years in footwear materials and functional fabrics, a trusted supply-chain partner to internationally recognized brands.</span></p>
 <div class="stats">
