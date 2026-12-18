@@ -1012,6 +1012,35 @@ img,video,canvas{max-width:100%}
 #about .ab-quote .sub{font-size:clamp(.66rem,3.3vw,.9rem) !important;letter-spacing:.05em !important}
 }
 </style>
+<style id="mobile-fixes-9">
+/* ===== 第九輪：跨系統（iOS／Android／鴻蒙）自適應；字級隨螢幕寬度縮放，文字不超出版面 ===== */
+html{-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--hh,112px) + 8px)}
+body{font-family:"Noto Sans TC","PingFang TC","Hiragino Sans CNS","HarmonyOS Sans TC","MiSans TC","Noto Sans CJK TC","Source Han Sans TC","Microsoft JhengHei",Roboto,"Segoe UI","Helvetica Neue",system-ui,sans-serif}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC","Noto Serif CJK TC","Source Han Serif TC","PMingLiU",Georgia,serif}
+@media(max-width:900px){
+  html{font-size:clamp(14.5px,4.1vw,16.5px)}
+  body{font-size:clamp(14.5px,4vw,16px)}
+  .bar{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  section,footer{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .fab,.pop{right:max(14px,env(safe-area-inset-right,0px))}
+  .mdl{align-items:flex-start;overflow-y:auto;padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  .mbox{margin:auto;max-width:100%}
+  .lbx img{max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px)}
+  h1,h2,h3,p,li,b,small,figcaption,blockquote,.card,.chip,.tg{overflow-wrap:break-word}
+  p,.card p{text-wrap:pretty}
+}
+@media(max-width:768px){
+  #hero{padding-top:calc(var(--hh,128px) - env(safe-area-inset-top,0px) + 22px)}
+  .logo{font-size:clamp(.62rem,3.3vw,.8rem)}
+  .lang button{font-size:clamp(.66rem,3.1vw,.78rem);padding:4px clamp(6px,2.2vw,10px)}
+  nav a,.ddb{font-size:clamp(.84rem,3.7vw,.95rem)}
+  #hero .stats b{font-size:clamp(1.5rem,7.6vw,2rem)}
+  .ct2 .cprow{flex-wrap:wrap}
+  .ct2 .cprow a[href^="mailto"]{font-size:clamp(.72rem,3.6vw,.86rem)}
+}
+@media(max-width:340px){#markets .flags{grid-template-columns:1fr !important}.stats>div{font-size:.7rem}}
+@media(max-height:480px) and (orientation:landscape){#hero{min-height:auto}}
+</style>
 </head>
 <body data-lang="zh">
 <header><div class="bar">
@@ -1476,6 +1505,25 @@ var t;function later(){clearTimeout(t);t=setTimeout(fit,60)}
 fit();window.addEventListener('resize',later);window.addEventListener('orientationchange',later);window.addEventListener('load',fit);
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
 document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',later)});
+})();
+</script>
+<script>
+/* 自動縮字：任何一行文字比版面寬，就逐步縮小；縮到 60% 仍放不下才改為換行。電腦版不受影響 */
+(function(){
+var SEL=['#hero h1 .cn','#hero h1 .cn2','#hero .stats b','#hero .stats div>span','#about .ab-quote .zh','#about .ab-quote .en','#about .ab-quote .sub','#about .ab-cta','#markets .mk-g h3 .zh','#markets .mk-g h3 .en','#products h2 .zh','#products .card h3.one .zh','#products .card h3.one .en','#markets .flags .chip.nw>span','.fnote .zh','.fnote .en','#president blockquote .zh','.ct2 .cprow a[href^="mailto"]','footer .fl1','footer .fl2 a','.advl b .zh'].join(',');
+var MQ=window.matchMedia('(max-width:900px)');
+function box(el){var p=el.parentElement;while(p&&p!==document.body&&getComputedStyle(p).display.indexOf('inline')===0)p=p.parentElement;if(!p)return null;var c=getComputedStyle(p),r=p.getBoundingClientRect();return{l:r.left+(parseFloat(c.paddingLeft)||0)+(parseFloat(c.borderLeftWidth)||0),r:r.right-(parseFloat(c.paddingRight)||0)-(parseFloat(c.borderRightWidth)||0)}}
+function over(el){if(getComputedStyle(el).display==='none')return false;var r=el.getBoundingClientRect();if(el.clientWidth>0)return el.scrollWidth>el.clientWidth+1||r.right>innerWidth+1;if(!r.width)return false;var b=box(el);return !!b&&(r.right>b.r+1||r.left<b.l-1)}
+function fit(el){if(!MQ.matches||!over(el))return;var base=parseFloat(getComputedStyle(el).fontSize),s=base;while(over(el)&&s>base*.6){s-=Math.max(.4,s*.03);el.style.setProperty('font-size',s+'px','important')}
+if(over(el)){el.style.setProperty('white-space','normal','important');el.style.setProperty('overflow-wrap','anywhere','important');el.style.setProperty('font-size',base*.88+'px','important')}}
+function run(){var h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');
+var els=document.querySelectorAll(SEL);els.forEach(function(e){e.style.removeProperty('font-size');e.style.removeProperty('white-space');e.style.removeProperty('overflow-wrap')});els.forEach(fit)}
+var t;function later(d){clearTimeout(t);t=setTimeout(run,d||80)}
+run();window.addEventListener('resize',later);window.addEventListener('orientationchange',function(){later(250)});window.addEventListener('load',run);
+if(window.visualViewport)visualViewport.addEventListener('resize',later);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
+var hd=document.querySelector('header');if(hd&&window.ResizeObserver)new ResizeObserver(function(){later(40)}).observe(hd);
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){later(120)})});
 })();
 </script>
 </body>
