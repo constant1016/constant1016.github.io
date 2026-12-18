@@ -1426,5 +1426,57 @@ footer .fl1{white-space:nowrap !important;font-size:12px !important;line-height:
   .pres .zh p strong,.pres .en p strong{font-size:inherit !important}
 }
 </style>
+<style id="round-10">
+/* 1 英文版首頁公司名放大（電腦版三行、手機版兩行） */
+body[data-lang="en"] #hero h1 .enm{font-size:clamp(2.4rem,4.6vw,4rem) !important;line-height:1.12 !important;letter-spacing:.02em !important;white-space:nowrap !important}
+@media (min-width:769px){
+  /* 2 網頁版最後一行版權放大 */
+  footer .fl1{font-size:16px !important;line-height:1.8 !important;letter-spacing:.02em !important}
+  /* 3 英文段落字級與中文一致 */
+  body[data-lang="en"] p.en{font-size:1em;letter-spacing:.02em}
+}
+/* 3 英文版首頁副標、說明與中文字級一致 */
+body[data-lang="en"] #hero .sub .en{font-size:inherit !important;font-weight:inherit !important;line-height:inherit !important}
+body[data-lang="en"] #hero .herotxt>p .en{font-size:inherit !important;line-height:inherit !important}
+@media (max-width:768px){
+  body[data-lang="en"] #hero h1 .enm{font-size:clamp(1.5rem,7.6vw,2.6rem) !important;white-space:nowrap !important;text-align:center}
+  /* 5 手機版「續發」「國際貿易」放大 */
+  #hero h1 .cn{font-size:clamp(3.6rem,20vw,5.4rem) !important;line-height:1.08 !important;letter-spacing:.1em !important}
+  #hero h1 .cn2{font-size:.8em !important;letter-spacing:.08em !important;white-space:nowrap !important}
+  /* 4 手機：英文區塊與標題一律不超出版面 */
+  body[data-lang="en"] #products .wrap>p.en,body[data-lang="en"] #markets .wrap>p.en,body[data-lang="en"] #brands .wrap>p.en{font-size:.8rem !important}
+  body[data-lang="en"] h2 .en,body[data-lang="en"] h3 .en{overflow-wrap:anywhere}
+}
+</style>
+<style id="round-11">
+/* 1 左上角 CONSTANT FORTUNE 固定一行 */
+header .bar .logo{white-space:nowrap !important}
+@media (min-width:801px){.bar{grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}}
+/* 2 英文版首頁大標再放大（電腦版） */
+@media (min-width:769px){
+  body[data-lang="en"] #hero h1 .enm{font-size:clamp(2.8rem,6vw,5.4rem) !important;line-height:1.1 !important}
+}
+/* 3 英文版三個數字與中文版同尺寸 */
+body[data-lang="en"] #hero .stats b{font-size:clamp(2.8rem,6vw,4rem)}
+body[data-lang="en"] #hero .stats div>span{font-size:15.5px}
+@media (max-width:768px){
+  body[data-lang="en"] #hero .stats b{font-size:1.9rem}
+  body[data-lang="en"] #hero .stats div>span{font-size:.78rem}
+}
+</style>
+<script>
+/* 4 手機版：英文公司名實測寬度，超出就自動縮小，保證不超出版面 */
+(function(){
+function fit(){var el=document.querySelector('#hero h1 .enm');if(!el)return;
+el.style.removeProperty('font-size');
+if(document.body.dataset.lang!=='en')return;
+var size=parseFloat(getComputedStyle(el).fontSize),n=0;
+while(el.scrollWidth>el.clientWidth+0.5&&size>10&&n<80){size-=0.5;el.style.setProperty('font-size',size+'px','important');n++}}
+var t;function later(){clearTimeout(t);t=setTimeout(fit,60)}
+fit();window.addEventListener('resize',later);window.addEventListener('orientationchange',later);window.addEventListener('load',fit);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',later)});
+})();
+</script>
 </body>
 </html>
