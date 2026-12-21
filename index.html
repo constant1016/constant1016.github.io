@@ -1063,8 +1063,8 @@ h1,h2,h3{font-family:"Noto Serif TC","Songti TC","Noto Serif CJK TC","Source Han
 <p class="sub"><span class="zh">彰化專業鞋材 · <br class="mb">機能布料外銷供應商</span><span class="en"><span class="co">Co., Ltd. · </span>Shoe Materials · <br class="mb">Functional Fabrics Export Supplier</span></p>
 <p><span class="zh"><span class="ph">立足台灣彰化，</span><span class="ph">深耕鞋材與機能布料三十餘年，</span><span class="ph">成為國際知名品牌</span><span class="ph">信賴的供應鏈夥伴。</span></span><span class="en">Rooted in Changhua, Taiwan, with over thirty years in footwear materials and functional fabrics — a trusted supply-chain partner to global brands.</span></p>
 <div class="stats">
-<div><b>30+</b><span class="zh">年產業經驗</span><span class="en">Years Experience</span></div>
-<div><b>60+</b><span class="zh">出口國家</span><span class="en">Countries Served</span></div>
+<div><b>30+</b><span class="zh">年產業經驗</span><span class="en">Years<br>Experience</span></div>
+<div><b>60+</b><span class="zh">出口國家</span><span class="en">Countries<br>Served</span></div>
 <div><b>1992</b><span class="zh">創立年份</span><span class="en">Founded</span></div>
 </div>
 <a class="btn" id="herocat" href="mailto:jinny99@ms45.hinet.net?subject=%E3%80%90%E9%9B%BB%E5%AD%90%E5%9E%8B%E9%8C%84%E7%B4%A2%E5%8F%96%E3%80%91E-Catalog%20Request" aria-haspopup="dialog"><span class="zh">電子型錄</span><span class="en">E-Catalog</span></a>
@@ -1561,5 +1561,31 @@ body header .bar .rt{grid-area:1/2;margin:0 !important}
 body header .bar nav{grid-area:2/1/3/3;width:100%;min-width:0}
 }
 </style>
+<style id="mfix">
+@media(max-width:700px){
+header .bar{padding-top:2px !important;padding-bottom:4px !important;row-gap:2px !important}
+#markets .flags{display:flex !important;flex-wrap:wrap !important;gap:8px !important}
+body #markets .flags .chip.chip,body #markets .flags .chip.wide.wide{width:auto !important;justify-self:start;flex:0 0 auto !important;max-width:100%;grid-column:auto !important}
+}
+</style>
+<script>
+(function(){var d=document,mq=matchMedia('(max-width:700px)');
+/* [選擇器, 最大字級, 同組統一字級] */
+var R=[['#hero .k span',17],['blockquote>span.zh',30],['.stats>div>span',15,1],['.t>b>span.zh',19,1]];
+function box(e){var p=e.parentNode;while(p.parentNode&&(getComputedStyle(p).display==='inline'||p.tagName==='B'))p=p.parentNode;return p}
+function fit(){R.forEach(function(r){var a=[].slice.call(d.querySelectorAll(r[0]));
+a.forEach(function(e){['display','width','white-space','font-size','letter-spacing'].forEach(function(p){e.style.removeProperty(p)})});
+if(!mq.matches)return;
+var v=a.filter(function(e){return getComputedStyle(e).display!=='none'&&box(e).clientWidth});
+var z=v.map(function(e){var p=box(e),c=getComputedStyle(p),w=p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-2;
+function set(k,x){e.style.setProperty(k,x,'important')}
+set('display','block');set('width','max-content');set('white-space','nowrap');set('letter-spacing','0');set('font-size',r[1]+'px');
+var s=r[1];for(var i=0;i<3&&e.getBoundingClientRect().width>w;i++){s=s*w/e.getBoundingClientRect().width;set('font-size',s+'px')}
+return s});
+if(r[2]){var m=Math.min.apply(null,z);v.forEach(function(e){e.style.setProperty('font-size',m+'px','important')})}
+v.forEach(function(e){e.style.setProperty('width','auto','important')})})}
+addEventListener('resize',fit);addEventListener('load',fit);if(d.fonts)d.fonts.ready.then(fit);
+d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(fit,30)})});fit();})();
+</script>
 </body>
 </html>
