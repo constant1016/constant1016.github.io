@@ -1587,5 +1587,17 @@ v.forEach(function(e){e.style.setProperty('width','auto','important')})})}
 addEventListener('resize',fit);addEventListener('load',fit);if(d.fonts)d.fonts.ready.then(fit);
 d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(fit,30)})});fit();})();
 </script>
+<style id="fix-a21s">
+@media(max-width:800px){
+  /* 1992 保持單行 */
+  html body #hero .stats>div>b{white-space:nowrap !important;overflow-wrap:normal !important;word-break:keep-all !important;font-size:clamp(1.35rem,7vw,1.9rem) !important;letter-spacing:0 !important}
+  /* 導覽列：公司名與語言鈕不重疊，放不下時按鈕自動換行 */
+  html body header .bar{display:flex !important;flex-wrap:wrap !important;align-items:center;column-gap:8px}
+  html body header .bar .logo{order:1;flex:0 0 auto !important;max-width:100%;overflow:visible;font-size:clamp(10px,3vw,13px) !important;letter-spacing:.02em !important}
+  html body header .bar .rt{order:2;flex:0 0 auto;margin:0 0 0 auto !important;gap:5px}
+  html body header .bar nav{order:3;flex:0 0 100% !important;width:100%;min-width:0}
+  html body header .lang button{padding:4px 7px !important}
+}
+</style>
 </body>
 </html>
