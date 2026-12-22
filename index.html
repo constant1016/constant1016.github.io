@@ -1098,8 +1098,466 @@ body[data-view=about] #values,body[data-view=about] #president{padding-top:72px}
 .cv-stage>.cv-btn{top:calc(630 * var(--u));left:calc(50% - 92 * var(--u));width:calc(184 * var(--u));height:calc(62 * var(--u));font-size:calc(21 * var(--u))}
 }
 </style>
+<style id="fit-text-1">
+/* 僅手機版（≤768px）：董事長引言與表單說明字體縮小至版面內；電腦版不受影響 */
+@media (max-width:768px){
+#president blockquote{container-type:inline-size}
+body[data-lang="zh"] #president blockquote .zh{white-space:nowrap !important;font-size:min(1.45rem,7.6cqw) !important;letter-spacing:.02em !important;line-height:1.75 !important}
+#president blockquote .zh .mb{display:inline !important}
+.fnote{container-type:inline-size}
+body[data-lang="zh"] .fnote .zh{white-space:nowrap !important;font-size:min(.84rem,4.1cqw) !important;letter-spacing:0 !important}
+.fnote .zh .mb{display:inline !important}
+}
+</style>
+<style id="en-parity">
+/* EN layout parity with ZH: same colors, one-line headings, matching block heights */
+body[data-lang="en"] .en{color:inherit !important}
+body[data-lang="en"] #president blockquote .zh{display:none !important}
+body[data-lang="en"] h2 .en{font-size:.78em !important;line-height:1.22 !important;letter-spacing:.01em !important;font-weight:700}
+body[data-lang="en"] h3 .en{font-size:.9em !important;letter-spacing:.01em !important}
+body[data-lang="en"] #advantage .advl b .en{font-size:clamp(1.15rem,1.7vw,1.45rem) !important;letter-spacing:.01em !important;line-height:1.3;white-space:nowrap}
+body[data-lang="en"] #products .tg{font-size:.76rem;letter-spacing:0}
+body[data-lang="en"] #products .tg-label{letter-spacing:.02em}
+body[data-lang="en"] #president blockquote .en{border-top:0;margin-top:0;padding-top:0;font-size:1.15em;font-weight:700;line-height:1.7}
+body[data-lang="en"] #markets .chip,body[data-lang="en"] #markets .chip *{overflow-wrap:normal !important;word-break:normal !important;white-space:nowrap}
+body[data-lang="en"] #markets .flags .chip{padding:6px 8px;font-size:13.5px}
+body[data-lang="en"] #markets .flags .chip>span{gap:5px}
+@media (max-width:768px){
+body[data-lang="en"] .sub .co{display:none}
+body[data-lang="en"] #products .tg{font-size:.7rem;padding:2px 8px}
+body[data-lang="en"] #products .tags{gap:5px}
+body[data-lang="en"] #products h3 .en{font-size:.86em !important}
+body[data-lang="en"] #products .wrap>p.en{font-size:.76rem}
+body[data-lang="en"] #markets .mk-g p.en{font-size:.82rem}
+body[data-lang="en"] #markets .flags .chip{font-size:12.5px}
+body[data-lang="en"] #advantage .advl b .en{font-size:1.05rem !important;white-space:normal}
+body[data-lang="en"] h2 .en{font-size:.84em !important}
+}
+</style>
+<style id="mobile-fluid">
+/* ===== 手機自適應補強 ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,svg{max-width:100%}
+body{overflow-x:hidden}
+/* 瀏海/圓角螢幕左右安全區 */
+@supports(padding:max(0px)){.bar{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}}
+/* 首屏：動態視窗高度，避免手機網址列伸縮造成跳動 */
+#hero{min-height:100vh;min-height:100svh}
+/* 國家標籤：不斷行、字級隨螢幕縮放 */
+#markets .chip{white-space:nowrap}
+#markets .flags{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:10px}
+#markets .chip{min-width:0;font-size:clamp(.82rem,3.6vw,.95rem);padding:6px clamp(8px,2.6vw,16px)}
+#markets .chip .zh,#markets .chip .en{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#markets .iso{width:2.2em;height:2.2em;margin-right:clamp(5px,1.8vw,9px)}
+/* 平板直向 */
+@media(min-width:601px) and (max-width:1024px){
+  section{padding-left:clamp(24px,5vw,48px);padding-right:clamp(24px,5vw,48px)}
+  #markets .flags{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+}
+/* 一般手機 */
+@media(max-width:600px){
+  section{padding-left:clamp(14px,4.6vw,22px);padding-right:clamp(14px,4.6vw,22px)}
+  h1,h2,h3{overflow-wrap:anywhere;word-break:keep-all}
+  p,li{overflow-wrap:anywhere}
+  .stats b{font-size:clamp(2rem,9.5vw,2.8rem)}
+  .stats div{padding:0 clamp(8px,3vw,18px)}
+  button,.btn,.catbtn,nav a,.ddb,.lang button{min-height:40px}
+  .mdl{padding:12px}
+}
+/* 小螢幕手機（≤380px）：浮動按鈕縮小、避免遮住內容 */
+@media(max-width:380px){
+  .fab{right:10px;gap:8px}
+  .fab a,.fab button{width:44px;height:44px}
+  .fab svg{width:24px;height:24px}
+  .stats b{font-size:clamp(1.8rem,9vw,2.2rem)}
+  nav a,.ddb{padding:9px 10px}
+  .lang button{padding:6px 10px}
+}
+/* 大螢幕手機（≥415px）內容不過度拉寬 */
+@media(min-width:415px) and (max-width:600px){
+  .portrait,.pfig{margin-left:auto;margin-right:auto}
+}
+/* 手機橫向：高度很矮，壓縮首屏與浮動按鈕 */
+@media(max-height:480px) and (orientation:landscape){
+  #hero{min-height:auto;padding-top:84px;padding-bottom:40px}
+  .fab{flex-direction:row;gap:8px}
+  .fab a,.fab button{width:42px;height:42px}
+  .fab svg{width:22px;height:22px}
+  section{padding-top:48px;padding-bottom:48px}
+}
+</style>
+<style id="round-9">
+/* 1 英文版首頁只顯示英文公司名 */
+body[data-lang="en"] #hero h1 .cn{display:none !important}
+body[data-lang="en"] #hero h1 .enm{display:block !important;white-space:normal !important;text-transform:none !important;font-family:"Playfair Display","Noto Serif TC",Georgia,serif !important;font-weight:700 !important;font-size:clamp(1.8rem,3.6vw,3.1rem) !important;letter-spacing:.03em !important;line-height:1.15 !important;margin-top:0 !important;background:linear-gradient(180deg,#fff3bd,#e0b93e 55%,#a47c16);-webkit-background-clip:text;background-clip:text;color:transparent !important;filter:drop-shadow(0 6px 20px rgba(0,0,0,.6))}
+body[data-lang="en"] #hero h1 .enm .mb{display:inline !important}
+body[data-lang="en"] #hero .sub .co{display:none}
+/* 2 頁底一行、字縮小 */
+footer .fl1{white-space:nowrap !important;font-size:12px !important;line-height:1.6 !important;letter-spacing:0 !important}
+@media (max-width:768px){
+  body[data-lang="en"] #hero h1 .enm{white-space:nowrap !important;font-size:clamp(1.3rem,6.8vw,2.2rem) !important;text-align:center}
+  footer .fl1{font-size:clamp(8px,calc((100vw - 28px)/36),11px) !important}
+  footer .fl1 .fnm{display:none !important}
+  /* 8 首頁副標兩行 */
+  #hero .herotxt>p:not(.k):not(.sub) .zh{white-space:nowrap !important;font-size:min(.96rem,calc((100vw - 40px)/21.8)) !important;letter-spacing:0 !important}
+  /* 9 圖庫膠囊比例 */
+  .gal figcaption{left:8px !important;right:auto !important;bottom:8px !important;width:max-content !important;max-width:calc(100% - 16px) !important;padding:5px 12px !important;border-radius:999px !important;font-size:.78rem !important;line-height:1.3 !important;letter-spacing:.04em !important;white-space:nowrap !important}
+  /* 10 放大圖關閉鈕 */
+  .lbx button{-webkit-appearance:none;appearance:none;padding:0 !important;margin:0;display:flex !important;align-items:center;justify-content:center;width:40px !important;height:40px !important;min-width:0 !important;min-height:0 !important;aspect-ratio:1/1;box-sizing:border-box;border-radius:50% !important;font-size:22px !important;line-height:1 !important}
+  .lbx-x{top:calc(12px + env(safe-area-inset-top,0px)) !important;right:12px !important}
+  .lbx-p{left:8px !important;margin-top:-20px !important}.lbx-n{right:8px !important;margin-top:-20px !important}
+  /* 11 董事長照片閃爍 */
+  .pfig img{filter:none !important;-webkit-filter:none !important;box-shadow:0 0 0 1px rgba(158,123,47,.85),0 16px 28px rgba(60,40,0,.2) !important;-webkit-transform:translateZ(0);transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+  /* 12 董事長內文字級一致 */
+  .pres .zh p,.pres .zh p:first-child{font-size:.95rem !important}
+  .pres .en p,.pres .en p:first-child{font-size:.86rem !important}
+  .pres .zh p strong,.pres .en p strong{font-size:inherit !important}
+}
+</style>
+<style id="round-10">
+/* 1 英文版首頁公司名放大（電腦版三行、手機版兩行） */
+body[data-lang="en"] #hero h1 .enm{font-size:clamp(2.4rem,4.6vw,4rem) !important;line-height:1.12 !important;letter-spacing:.02em !important;white-space:nowrap !important}
+@media (min-width:769px){
+  /* 2 網頁版最後一行版權放大 */
+  footer .fl1{font-size:16px !important;line-height:1.8 !important;letter-spacing:.02em !important}
+  /* 3 英文段落字級與中文一致 */
+  body[data-lang="en"] p.en{font-size:1em;letter-spacing:.02em}
+}
+/* 3 英文版首頁副標、說明與中文字級一致 */
+body[data-lang="en"] #hero .sub .en{font-size:inherit !important;font-weight:inherit !important;line-height:inherit !important}
+body[data-lang="en"] #hero .herotxt>p .en{font-size:inherit !important;line-height:inherit !important}
+@media (max-width:768px){
+  body[data-lang="en"] #hero h1 .enm{font-size:clamp(1.5rem,7.6vw,2.6rem) !important;white-space:nowrap !important;text-align:center}
+  /* 5 手機版「續發」「國際貿易」放大 */
+  #hero h1 .cn{font-size:clamp(3.6rem,20vw,5.4rem) !important;line-height:1.08 !important;letter-spacing:.1em !important}
+  #hero h1 .cn2{font-size:.8em !important;letter-spacing:.08em !important;white-space:nowrap !important}
+  /* 4 手機：英文區塊與標題一律不超出版面 */
+  body[data-lang="en"] #products .wrap>p.en,body[data-lang="en"] #markets .wrap>p.en,body[data-lang="en"] #brands .wrap>p.en{font-size:.8rem !important}
+  body[data-lang="en"] h2 .en,body[data-lang="en"] h3 .en{overflow-wrap:anywhere}
+}
+</style>
+<style id="round-11">
+/* 1 左上角 CONSTANT FORTUNE 固定一行 */
+header .bar .logo{white-space:nowrap !important}
+@media (min-width:801px){.bar{grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}}
+/* 2 英文版首頁大標再放大（電腦版） */
+@media (min-width:769px){
+  body[data-lang="en"] #hero h1 .enm{font-size:clamp(2.8rem,6vw,5.4rem) !important;line-height:1.1 !important}
+}
+/* 3 英文版三個數字與中文版同尺寸 */
+body[data-lang="en"] #hero .stats b{font-size:clamp(2.8rem,6vw,4rem)}
+body[data-lang="en"] #hero .stats div>span{font-size:15.5px}
+@media (max-width:768px){
+  body[data-lang="en"] #hero .stats b{font-size:1.9rem}
+  body[data-lang="en"] #hero .stats div>span{font-size:.78rem}
+}
+</style>
+<style id="mobile-final">
+/* 手機版最終穩定樣式：不再用 nowrap / cqw / JS 縮字，改為自然換行，字級固定 */
+html{-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:768px){
+html,body{max-width:100%;overflow-x:hidden}
+body{font-size:16px;line-height:1.75;overflow-wrap:break-word;word-break:normal;line-break:strict}
+img,svg,video{max-width:100%}
+/* 允許換行（導覽列、語言鍵、按鈕、國碼徽章除外） */
+#hero *,#about *,#advantage *,#products *,#markets *,#president *,#gallery *,#brands *,#contact *,footer *{white-space:normal !important;overflow-wrap:break-word}
+#hero .stats b,#hero .stats div>span,.fnote .zh,.fnote .en,#president blockquote .zh,#president blockquote .en,#about .ab-quote,#about .ab-quote .zh,#about .ab-quote .en,#about .ab-quote .sub,#about .ab-cta,#markets .mk-g h3,#markets .mk-g h3 .zh,#markets .mk-g h3 .en,#products h2 .zh,#products .card h3,#products .card h3 .zh,#products .card h3 .en,.advl b .zh,.advl b .en,.ct2 .cprow a,footer .fl1,footer .fl2 a,#hero h1 .cn,#hero h1 .cn2,#hero h1 .enm{white-space:normal !important;min-width:0}
+.ct2 .cprow{flex-wrap:wrap !important}
+.ct2 .cprow a[href^="mailto"]{word-break:break-all !important;overflow-wrap:anywhere !important}
+/* 固定字級（不依賴 vw / cqw） */
+#hero h1 .cn{font-size:2.4rem !important;letter-spacing:.06em !important;line-height:1.2 !important}
+#hero h1 .cn2{font-size:1.5rem !important;line-height:1.3 !important}
+#hero h1 .enm{font-size:.8rem !important;letter-spacing:.1em !important;line-height:1.5 !important}
+#hero .sub{font-size:1.05rem !important}
+#hero .stats b{font-size:1.9rem !important}
+#hero .stats div>span{font-size:.8rem !important;letter-spacing:.04em !important}
+h2,#president h2,#products h2 .zh{font-size:1.55rem !important;line-height:1.35 !important;letter-spacing:.03em !important}
+body[data-lang="en"] h2 .en{font-size:1.3rem !important}
+h3,#values .card h3,#products .card h3{font-size:1.15rem !important;letter-spacing:.04em !important}
+.advl b .zh{font-size:1.2rem !important}
+.advl b .en,body[data-lang="en"] #advantage .advl b .en{font-size:1.05rem !important}
+.advl .n{font-size:2rem !important}
+#president blockquote,.pres blockquote{container-type:normal !important}
+body[data-lang] #president blockquote .zh,body[data-lang] #president blockquote .en{font-size:1.05rem !important;line-height:1.8 !important;letter-spacing:.02em !important}
+.fnote .zh,.fnote .en{font-size:.8rem !important;line-height:1.6 !important;letter-spacing:0 !important}
+#about .ab-quote{font-size:1.05rem !important;letter-spacing:.04em !important;line-height:1.6 !important}
+#about .ab-quote .sub{font-size:.8rem !important}
+#markets .mk-g h3{font-size:1.1rem !important}
+.ct2 .cprow a[href^="mailto"]{font-size:.9rem !important}
+footer,footer .fl1,footer .fl2 a{font-size:.82rem !important}
+.certs .cap .abbr{font-size:.95rem}.certs .cap .desc{font-size:.8rem}
+}
+</style>
+<style id="narrow-360-411">
+html,body{max-width:100%;overflow-x:hidden}
+p,h1,h2,h3,h4,li,a,span,b,small,td,th,figcaption,blockquote,code{overflow-wrap:break-word;word-break:break-word}
+img,svg,video,iframe,table,input,textarea{max-width:100%}
+@media (max-width:480px){
+.wrap,.wrap>*,.cgrid>*,.mcov>*,.adv>*,.pres>*,.grid>*,.gal>*{min-width:0;max-width:100%}
+#hero .wrap.herogrid,#about .ab-palace,.ab-intro,.mcov,.adv,.pres,.two,.mk-grid,#products .grid,.grid,#contact .cgrid,.gal,.certs,#markets .flags{grid-template-columns:minmax(0,1fr) !important}
+#hero .stats,.ab-stats{display:flex !important;flex-direction:column !important;gap:12px}
+#about .ab-chips{grid-template-columns:minmax(0,1fr) !important}
+body{font-size:clamp(14px,4vw,16px) !important}
+#hero h1 .cn{font-size:clamp(32px,10vw,40px) !important}
+#hero h1 .cn2{font-size:clamp(20px,6.4vw,26px) !important}
+#hero h1 .enm{font-size:clamp(11px,3.4vw,14px) !important}
+h2,#president h2,#products h2 .zh{font-size:clamp(20px,6.2vw,25px) !important}
+body[data-lang="en"] h2 .en{font-size:clamp(17px,5.2vw,21px) !important}
+h3,#values .card h3,#products .card h3{font-size:clamp(16px,4.8vw,19px) !important}
+p,li,#hero .sub{font-size:clamp(14px,4vw,16px) !important}
+.fnote .zh,.fnote .en,footer,footer .fl1,footer .fl2 a{font-size:clamp(12px,3.4vw,13px) !important}
+input,textarea{font-size:16px !important;width:100%;box-sizing:border-box}
+}
+</style>
+<style id="round-12">
+@media (max-width:768px){
+/* 8 首頁三個數字同一列 */
+body #hero .stats{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:0 !important}
+body #hero .stats>div{min-width:0;padding:0 4px !important}
+/* 9 首頁說明依詞組換行 */
+body #hero .herotxt>p:not(.k):not(.sub) .zh{white-space:normal !important;font-size:.95rem !important}
+body #hero .herotxt>p .zh .ph{display:inline-block;max-width:100%}
+/* 10 國家膠囊併排 */
+body #markets .mk-g .flags{display:flex !important;flex-wrap:wrap !important;gap:8px !important}
+body #markets .mk-g .flags .chip{flex:1 1 auto !important;max-width:100%;min-width:0;display:flex;align-items:center;padding:5px 10px 5px 5px !important;font-size:13px !important;letter-spacing:0 !important}
+body #markets .mk-g .flags .chip>span{gap:5px !important;font-size:13px !important;overflow:visible !important}
+/* 11 國家縮寫清楚顯示 */
+body #markets .mk-g .flags .chip b.iso{display:inline-flex !important;align-items:center;justify-content:center;flex:0 0 24px;width:24px !important;height:24px !important;min-width:24px !important;margin:0 !important;padding:0 !important;font:800 11px/1 Arial,sans-serif !important;letter-spacing:0 !important;white-space:nowrap !important;word-break:normal !important;overflow:visible !important;color:#6f551c !important;-webkit-text-fill-color:#6f551c;background:#F7F3E8 !important;border:1px solid #C9B27A !important;border-radius:50%}
+/* 12 頁底版權一行 */
+body footer{padding-left:12px !important;padding-right:12px !important}
+body footer .fl1{white-space:nowrap !important;font-size:min(11px,calc((100vw - 24px)/35.5)) !important;letter-spacing:0 !important}
+body footer .fl1 .fnm{display:none !important}
+/* 13 公司名與語言鍵同一列 */
+body header .bar{display:grid !important;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;padding-left:12px !important;padding-right:12px !important}
+body header .bar .logo{grid-area:1/1;align-self:center;white-space:nowrap !important;font-size:clamp(10px,3.3vw,13px) !important;letter-spacing:.04em !important}
+body header .bar .rt{grid-area:1/2;margin:0 !important}
+body header .bar nav{grid-area:2/1/3/3;width:100%;min-width:0}
+}
+</style>
+<style id="mfix">
+@media(max-width:700px){
+header .bar{padding-top:2px !important;padding-bottom:4px !important;row-gap:2px !important}
+#markets .flags{display:flex !important;flex-wrap:wrap !important;gap:8px !important}
+body #markets .flags .chip.chip,body #markets .flags .chip.wide.wide{width:auto !important;justify-self:start;flex:0 0 auto !important;max-width:100%;grid-column:auto !important}
+}
+</style>
+<style id="fix-a21s">
+@media(max-width:800px){
+  /* 1992 保持單行 */
+  html body #hero .stats>div>b{white-space:nowrap !important;overflow-wrap:normal !important;word-break:keep-all !important;font-size:clamp(1.35rem,7vw,1.9rem) !important;letter-spacing:0 !important}
+  /* 導覽列：公司名與語言鈕不重疊，放不下時按鈕自動換行 */
+  html body header .bar{display:flex !important;flex-wrap:wrap !important;align-items:center;column-gap:8px}
+  html body header .bar .logo{order:1;flex:0 0 auto !important;max-width:100%;overflow:visible;font-size:clamp(10px,3vw,13px) !important;letter-spacing:.02em !important}
+  html body header .bar .rt{order:2;flex:0 0 auto;margin:0 0 0 auto !important;gap:5px}
+  html body header .bar nav{order:3;flex:0 0 100% !important;width:100%;min-width:0}
+  html body header .lang button{padding:4px 7px !important}
+}
+</style>
+<style id="cover-match">
+#hero{--u:min(calc(100vw / 1344),calc(100vh / 756));position:relative;display:block;overflow:hidden;min-height:100vh;padding:0;border:0;text-align:center;background:radial-gradient(ellipse 34% 40% at 0 100%,rgba(130,100,45,.38),transparent 100%),linear-gradient(100deg,#111a2c,#172238 30%,#141d30 60%);color:#fff}
+body[data-view=home] #hero{display:block}
+#hero::before,#hero::after{content:none}
+#hero p,#hero h1{margin:0;padding:0;line-height:1.3;text-wrap:nowrap}
+#hero .zh,#hero .en{color:inherit;font-size:inherit;margin:0;line-height:inherit}
+#hero .cv-k{font-weight:700;color:#d9b86a}
+#hero .cv-t{font-family:"Noto Serif TC","Songti TC","Noto Serif CJK TC","PMingLiU",serif;font-weight:900;white-space:nowrap;background:linear-gradient(180deg,#f6e2a4,#d9b465 55%,#b08a40);-webkit-background-clip:text;background-clip:text;color:transparent}
+#hero .cv-en{font-family:"Playfair Display","Times New Roman",serif;font-weight:600;color:#d9b86a;white-space:nowrap}
+#hero .cv-sub{font-weight:700}
+#hero .cv-p{color:#e8ebf2}
+.cv-st{display:grid;grid-template-columns:repeat(3,1fr)}
+.cv-st div+div{border-left:1px solid rgba(217,184,106,.45)}
+.cv-st b{display:block;font-family:"Noto Serif TC","Playfair Display",Georgia,serif;font-weight:600;font-variant-numeric:lining-nums;color:#dcbd74;line-height:1}
+.cv-st span{display:block;color:#b9bfcc}
+.cv-btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#e6c985,#d4b166);color:#111a2c;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.cv-btn:hover{filter:brightness(1.08)}
+.cv-btn i{font-style:normal}
+@media(min-width:901px){
+.cv-photo{position:absolute;top:calc(70 * var(--u));right:0;width:55.4%;height:calc(100% - 70 * var(--u));object-fit:cover;object-position:left center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%);mask-image:linear-gradient(90deg,transparent,#000 13%)}
+.cv-stage{position:absolute;z-index:1;left:0;top:calc((100vh - 756 * var(--u)) / 2);width:calc(692 * var(--u));height:calc(756 * var(--u))}
+.cv-stage>*{position:absolute;left:0;right:0}
+#hero .cv-k{top:calc(182 * var(--u));font-size:calc(15.5 * var(--u));letter-spacing:.05em}
+#hero .cv-t{top:calc(208 * var(--u));font-size:calc(78 * var(--u));letter-spacing:calc(2 * var(--u));text-indent:calc(2 * var(--u))}
+#hero .cv-en{top:calc(306 * var(--u));font-size:calc(20 * var(--u));letter-spacing:.11em;text-indent:.11em}
+#hero .cv-sub{top:calc(359 * var(--u));font-size:calc(21.5 * var(--u))}
+#hero .cv-p{top:calc(401 * var(--u));font-size:calc(15.6 * var(--u));line-height:calc(24 * var(--u))}
+.cv-st{top:calc(486 * var(--u));left:calc(79 * var(--u));right:auto;width:calc(531 * var(--u))}
+.cv-st b{font-size:calc(47 * var(--u));height:calc(54 * var(--u));line-height:calc(54 * var(--u))}
+.cv-st span{font-size:calc(14.5 * var(--u));margin-top:calc(2 * var(--u))}
+.cv-stage>.cv-btn{top:calc(598 * var(--u));left:calc(272 * var(--u));right:auto;width:calc(148 * var(--u));height:calc(52 * var(--u));border-radius:calc(6 * var(--u));font-size:calc(17.5 * var(--u));gap:calc(8 * var(--u))}
+/* header as in the cover artwork */
+header{--u:min(calc(100vw / 1344),calc(100vh / 756));background:rgba(14,22,39,.92);border-bottom:1.5px solid rgba(217,184,106,.65)}
+header .bar{max-width:none;height:calc(70 * var(--u));min-height:52px;padding:0 calc(102 * var(--u));gap:8px}
+header .logo{font-family:"Playfair Display","Times New Roman",serif;font-weight:700;font-size:max(12px,calc(18.5 * var(--u)));letter-spacing:.01em;color:#d9b86a;white-space:nowrap}
+header .bar nav{gap:0}
+header nav a,header .ddb{font-size:max(13px,calc(16.5 * var(--u)));font-weight:500;letter-spacing:.01em;padding:6px calc(15 * var(--u));color:#fff}
+header .lang{border:0;border-radius:0;align-items:center}
+header .lang button,header .lang button[aria-pressed="false"]{background:none;color:#d9b86a;font-size:max(13px,calc(17 * var(--u)));font-weight:700;padding:4px 0}
+header .lang button[aria-pressed="true"]{background:none;color:#b9bfcc;font-weight:500}
+header .lang button+button::before{content:"/";color:#7d8598;margin:0 calc(9 * var(--u));font-weight:400}
+body[data-lang="en"] header nav a,body[data-lang="en"] header .ddb{font-size:max(12px,calc(14.5 * var(--u)));padding:6px calc(9 * var(--u))}
+body[data-lang="en"] header .bar{padding:0 calc(40 * var(--u))}
+body[data-lang="en"] #hero .cv-sub{font-size:calc(19 * var(--u))}
+}
+@media(max-width:900px){
+#hero{min-height:auto;padding-top:var(--hh,128px)}
+.cv-stage{padding:32px 16px 36px}
+#hero .cv-k{font-size:13px;letter-spacing:.08em}
+#hero .cv-t{font-size:min(13.5vw,76px);margin-top:10px}
+#hero .cv-en{font-size:min(4vw,21px);letter-spacing:.08em;margin-top:6px}
+#hero .cv-sub{font-size:min(4.6vw,22px);margin-top:18px;text-wrap:balance}
+#hero .cv-p{font-size:14px;line-height:1.7;margin-top:12px;text-wrap:pretty}
+#hero .cv-p br{display:none}
+.cv-st{margin:24px auto;max-width:460px}
+.cv-st b{font-size:min(9vw,44px);margin-bottom:8px}
+.cv-st span{font-size:12.5px}
+.cv-btn{gap:8px;padding:14px 34px;border-radius:6px}
+body[data-view=home] #hero{display:flex;flex-direction:column}.cv-photo{display:block;order:2;width:100%;height:auto}
+}
+</style>
+<style id="cover-40-60">
+@media(min-width:901px){
+#hero .cv-photo{width:40%;object-position:30% center}
+#hero .cv-stage{width:60%}
+#hero .cv-k{top:calc(146 * var(--u));font-size:calc(18 * var(--u));letter-spacing:.22em;text-indent:.22em}
+#hero .cv-t{top:calc(184 * var(--u));font-size:calc(96 * var(--u));letter-spacing:calc(14 * var(--u));text-indent:calc(14 * var(--u))}
+#hero .cv-en{top:calc(320 * var(--u));font-size:calc(23 * var(--u));letter-spacing:.26em;text-indent:.26em}
+#hero .cv-sub{top:calc(380 * var(--u));font-size:calc(25 * var(--u));letter-spacing:.12em;text-indent:.12em}
+#hero .cv-p{top:calc(434 * var(--u));font-size:calc(17.5 * var(--u));line-height:calc(33 * var(--u));letter-spacing:.08em}
+#hero .cv-st{top:calc(534 * var(--u));left:calc(50% - 320 * var(--u));width:calc(640 * var(--u))}
+#hero .cv-st span{letter-spacing:.14em}
+#hero .cv-stage>.cv-btn{top:calc(656 * var(--u));left:calc(50% - 100 * var(--u));width:calc(200 * var(--u));height:calc(56 * var(--u));letter-spacing:.14em}
+body[data-lang="en"] #hero .cv-sub{font-size:calc(21 * var(--u));letter-spacing:.06em}
+body[data-lang="en"] #hero .cv-p{letter-spacing:.03em}
+}
+/* 分頁：隱藏首頁封面，改放照片橫幅 */
+body[data-view]:not([data-view=home]) #hero{display:none}
+#pbar{display:none}
+body[data-view]:not([data-view=home]) #pbar{display:block;flex:none;position:relative;overflow:hidden;height:min(340px,calc(100vw * 440 / 1493));margin-top:var(--hh,70px);background:#0b1220;border-bottom:2px solid #d4af37}
+#pbar img{position:absolute;top:0;right:0;height:100%;width:auto;max-width:none;display:block}
+@media(min-width:1180px){#pbar img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 9%)}}
+body[data-view] #products,body[data-view] #markets,body[data-view] #advantage,body[data-view] #brands,body[data-view] #about,body[data-view] #values,body[data-view] #president,body[data-view] #contact{padding-top:40px}
+body[data-view=about] #values,body[data-view=about] #president{padding-top:72px}
+@media(max-width:700px){body[data-view]:not([data-view=home]) #pbar{height:auto;aspect-ratio:960/420}#pbar img{right:auto;left:-4.2%;width:155.5%;height:auto;top:-2%}}
+</style>
+<style id="pbar-v2">
+html body[data-view]:not([data-view=home]) #pbar{display:flex;align-items:center;height:auto!important;min-height:clamp(280px,23vw,400px);aspect-ratio:auto;background:radial-gradient(ellipse at 0 0,rgba(212,175,55,.2),transparent 45%),#0b1220}
+html body #pbar img{position:absolute;top:0;right:0;left:auto;width:50%;height:100%;object-fit:cover;object-position:50% 40%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+html body #pbar ul{position:relative;list-style:none;margin:0;padding:24px 0 24px clamp(20px,4.5vw,90px);width:62%;text-align:left}
+html body #pbar li{padding:clamp(12px,1.3vw,22px) 0}
+html body #pbar li+li{border-top:1px solid;border-image:linear-gradient(90deg,rgba(226,192,104,.6),transparent) 1}
+html body #pbar strong{display:block;color:#fff;font:700 clamp(1rem,2.4vw,2.7rem)/1.2 Roboto,"Helvetica Neue",Arial,sans-serif}
+html body #pbar em{font-style:normal;color:#e2c068}
+html body #pbar span{display:block;margin-top:6px;color:#d9c48e;font-size:clamp(.85rem,1.4vw,1.55rem);letter-spacing:.14em}
+@media(max-width:700px){html body #pbar img{width:75%;opacity:.35}html body #pbar ul{width:100%;padding-right:16px}html body #pbar strong{font-size:clamp(.88rem,4.2vw,1.3rem)}}
+</style>
+<style id="ptable-css">
+html body #ptable{margin:64px auto 0;text-align:left;background:#0e1424;border:1px solid rgba(226,192,104,.55);border-radius:10px;overflow:hidden}
+html body #ptable h3{margin:0;padding:22px;text-align:center;font-size:clamp(1.3rem,2.4vw,1.8rem);letter-spacing:.18em;color:#f3d97a;border-bottom:2px solid #d4af37}
+#ptable .pt-row{display:grid;grid-template-columns:minmax(190px,26%) 1fr}
+#ptable .pt-row+.pt-row{border-top:1px solid rgba(226,192,104,.25)}
+#ptable .pt-cat{padding:24px;background:#151c32;border-right:1px solid rgba(226,192,104,.35)}
+#ptable .pt-cat b{font:900 2rem/1 "Noto Serif TC","PMingLiU",serif;color:#d4af37}
+html body #ptable h4{margin:10px 0 6px;font-size:1.15rem;color:#fff}
+#ptable small{color:#a9a38f;font-size:.9rem}
+html body #ptable ul{list-style:none;margin:0;padding:24px;columns:150px;column-gap:22px;align-self:center}
+html body #ptable ul li{break-inside:avoid;margin:0;padding:6px 0;color:#f1ead7;font-size:1rem;border-bottom:1px solid rgba(226,192,104,.18)}
+html body #ptable ul li::before{content:"◆";color:#d4af37;font-size:.55em;margin-right:8px;vertical-align:middle}
+@media(max-width:700px){#ptable .pt-row{grid-template-columns:1fr}#ptable .pt-cat{border-right:0;display:flex;align-items:center;gap:14px;padding:16px}html body #ptable ul{padding:16px;columns:2}}
+</style>
+<style id="ptable-big">
+html body #ptable>h3{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif !important;font-weight:900;font-size:clamp(1.7rem,3.4vw,2.5rem) !important;letter-spacing:.12em !important}
+html body #ptable .pt-cat b{font-size:2.6rem}
+html body #ptable .pt-cat h4{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:900;font-size:clamp(1.35rem,2.2vw,1.65rem) !important;letter-spacing:.08em;line-height:1.4}
+html body #ptable ul li{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:600;font-size:clamp(1.15rem,1.7vw,1.3rem) !important;letter-spacing:.05em;line-height:1.6;padding:8px 0}
+</style>
+<style>
+@media(min-width:1150px){
+header .bar nav{column-gap:14px}
+body[data-lang="en"] header nav a,body[data-lang="en"] header .ddb{padding-left:max(10px,calc(14 * var(--u)));padding-right:max(10px,calc(14 * var(--u)))}
+}
+html body #ptable ul.en{columns:240px;column-gap:18px}
+html body #ptable ul.en li{font-size:1.02rem !important;letter-spacing:0;white-space:nowrap}
+html body #ptable .pt-cat h4 .en{white-space:nowrap;font-size:1.1rem;letter-spacing:0}
+body[data-lang="en"] #ptable .pt-row{grid-template-columns:minmax(280px,26%) 1fr}
+@media(max-width:700px){body[data-lang="en"] #ptable .pt-row{grid-template-columns:1fr}html body #ptable ul.en{columns:240px}}
+</style>
+<style id="round-13">
+/* ===== 第十三輪修改 ===== */
+/* 1. 英文版首頁：不顯示中文公司名，英文名放大（三行） */
+body[data-lang="en"] #hero .cv-t{display:none !important}
+body[data-lang="en"] #hero .cv-en span{display:block}
+body[data-lang="en"] #hero .cv-en{font-weight:700;line-height:1.12 !important;letter-spacing:.04em !important;text-indent:0 !important;font-size:min(8.6vw,56px) !important;margin-top:10px;background:linear-gradient(180deg,#fffbe6 0%,#ffe58f 30%,#f0b92b 58%,#c98f12 72%,#ffe9a0 100%);-webkit-background-clip:text;background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+@media(min-width:901px){body[data-lang="en"] #hero .cv-en{top:calc(212 * var(--u)) !important;margin:0;font-size:calc(52 * var(--u)) !important;line-height:1.14 !important}
+body[data-lang="en"] #hero .cv-sub{top:calc(400 * var(--u))}body[data-lang="en"] #hero .cv-p{top:calc(436 * var(--u))}
+body[data-lang="en"] .cv-st{top:calc(510 * var(--u))}body[data-lang="en"] .cv-stage>.cv-btn{top:calc(618 * var(--u))}}
+/* 2. 英文版表頭／橫幅／標籤不出現中文 */
+#pbar span>.zh,#pbar span>.en{color:inherit;font-size:inherit;margin:0;line-height:inherit}
+html body[data-lang="en"] #pbar span>.zh,html body[data-lang="zh"] #pbar span>.en{display:none !important}
+body[data-lang="en"] .pfig .nm{display:none !important}
+body[data-lang="en"] .globe .lbl-tw text:first-of-type,body[data-lang="en"] .globe .lbl-cn text:first-of-type{display:none}
+body[data-lang="en"] .globe .lbl-tw text+text,body[data-lang="en"] .globe .lbl-cn text+text{font-size:15px;font-weight:700;transform:translateY(-7px)}
+/* 3. 中文版產品主項目一律一行 */
+body[data-lang="zh"] #products .card h3 br{display:none !important}
+html body[data-lang="zh"] #products .card h3,html body[data-lang="zh"] #products .card h3 .zh{white-space:nowrap !important;word-break:keep-all !important;overflow-wrap:normal !important;font-size:min(1.2rem,4.7vw) !important;letter-spacing:.02em !important}
+html body[data-lang="zh"] #ptable h4,html body[data-lang="zh"] #ptable h4 .zh{white-space:nowrap !important;word-break:keep-all !important;overflow-wrap:normal !important;font-size:min(1.12rem,5vw) !important;letter-spacing:0 !important}
+body[data-lang="zh"] .ddm a .zh{white-space:nowrap}
+@media(min-width:601px){html body #ptable .pt-row{grid-template-columns:minmax(240px,28%) 1fr}}
+html body[data-lang="en"] #ptable h4 .en{white-space:normal}
+html body[data-lang="en"] #markets .flags .chip>span,html body[data-lang="en"] #markets .flags .chip>span .en{overflow:visible !important;font-size:12px !important;gap:3px !important}
+/* 4. 金色字：公司中英文名、電子型錄按鈕、導覽列 CONSTANT FORTUNE（其餘維持原樣） */
+html body #hero .cv-t,html body #hero .cv-en,html body header .bar .logo{background:linear-gradient(180deg,#fff8d6 0%,#ffe27a 34%,#eeb521 60%,#c38a0c 76%,#ffe490 100%);-webkit-background-clip:text;background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent}
+html body #hero .cv-t,html body #hero .cv-en{filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
+html body #hero .cv-btn{background:linear-gradient(135deg,#fff3b8 0%,#ffd24a 34%,#dc9f12 68%,#ffe27a 100%);color:#2b1a03;border:1px solid #fff0b0;box-shadow:0 0 14px rgba(255,196,50,.45),0 6px 18px rgba(0,0,0,.3)}
+/* 5. 手機（含 Galaxy A21s 412px／360px）不超出版面 */
+@media(max-width:900px){
+ html body #hero .cv-stage{box-sizing:border-box;width:100%;max-width:100%}
+ html body #hero .cv-en{white-space:normal}
+ html body[data-lang="zh"] #hero .cv-en{font-size:min(3.8vw,21px) !important;letter-spacing:.05em !important}
+}
+</style>
+<style id="a21s-round-14">
+/* ===== A21s 手機版修正（僅 ≤900px，電腦版不受影響）===== */
+br.a21{display:none}
+@media(max-width:900px){
+  br.a21{display:inline}
+  /* 首頁標題：中文兩行；英文每個單字一行 */
+  html body #hero .cv-t{white-space:nowrap !important;font-size:min(17vw,84px) !important;line-height:1.15 !important;letter-spacing:.08em;text-indent:.08em}
+  html body[data-lang="en"] #hero .cv-en{font-size:min(10vw,56px) !important}
+  html body[data-lang="en"] #hero .cv-en span{white-space:nowrap}
+  html body[data-lang="en"] #hero .cv-en span:last-child{font-size:min(7.2vw,40px)}
+  /* 30+ / 60+ / 1992 與說明文字不分行 */
+  html body #hero .cv-st{grid-template-columns:repeat(3,auto);justify-content:center;width:100%}
+  html body #hero .cv-st>div{padding:0 min(2.6vw,14px);min-width:0}
+  html body #hero .cv-st b,html body #hero .cv-st span{white-space:nowrap !important;word-break:keep-all;overflow-wrap:normal}
+  html body[data-lang="en"] #hero .cv-st span{font-size:min(3vw,12.5px);letter-spacing:0}
+  /* 頁尾版權兩行，避開右下角按鈕 */
+  html body footer{padding-left:12px !important;padding-right:74px !important}
+  html body footer .fl1{font-size:min(10.5px,2.85vw) !important;line-height:1.7 !important;white-space:nowrap;margin:0}
+  /* 產品項目總表：中文縮小不分行 */
+  html body #ptable ul.zh{padding:12px 14px;column-gap:14px}
+  html body #ptable ul.zh li{font-size:min(15px,3.9vw) !important;white-space:nowrap;letter-spacing:0 !important;padding:5px 0}
+  /* 各分頁上方 CFI 橫幅：字縮小、版面縮短 */
+  html body[data-view]:not([data-view=home]) #pbar{min-height:0 !important}
+  html body #pbar ul{width:100%;padding:8px 14px}
+  html body #pbar li{padding:6px 0}
+  html body #pbar strong{font-size:min(13px,3.5vw);line-height:1.3}
+  html body #pbar span{font-size:min(11px,3vw);line-height:1.45;letter-spacing:.02em;margin-top:1px}
+}
+</style>
+<style id="a21s-round-15">
+/* ===== 小螢幕防爆框（max-width:480px）===== */
+@media(max-width:480px){
+  html body #hero .cv-st{max-width:100%;margin-left:auto;margin-right:auto}
+  html body #hero .cv-st>div{padding:0 min(2.2vw,10px)}
+  html body #hero .cv-st b{font-size:min(9vw,40px)}
+  html body #hero .cv-st span{font-size:min(3.1vw,12.5px);letter-spacing:0}
+  html body[data-lang="en"] #hero .cv-st span{font-size:min(2.8vw,12px)}
+  html body #hero .cv-p,html body #hero .cv-sub,html body section h2,html body section h3,html body section p,html body section li{max-width:100%;overflow-wrap:break-word}
+  html body input,html body textarea{max-width:100%}
+}
+</style>
 </head>
-<body data-lang="zh">
+<body data-lang="zh" data-view="home">
 <header><div class="bar">
 <a class="logo" href="#hero">CONSTANT FORTUNE</a>
 <nav aria-label="Main">
@@ -1389,253 +1847,10 @@ fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
 if(window.ResizeObserver){try{new ResizeObserver(fit).observe(h)}catch(e){}}
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}})();
 </script>
-<style id="fit-text-1">
-/* 僅手機版（≤768px）：董事長引言與表單說明字體縮小至版面內；電腦版不受影響 */
-@media (max-width:768px){
-#president blockquote{container-type:inline-size}
-body[data-lang="zh"] #president blockquote .zh{white-space:nowrap !important;font-size:min(1.45rem,7.6cqw) !important;letter-spacing:.02em !important;line-height:1.75 !important}
-#president blockquote .zh .mb{display:inline !important}
-.fnote{container-type:inline-size}
-body[data-lang="zh"] .fnote .zh{white-space:nowrap !important;font-size:min(.84rem,4.1cqw) !important;letter-spacing:0 !important}
-.fnote .zh .mb{display:inline !important}
-}
-</style>
-<style id="en-parity">
-/* EN layout parity with ZH: same colors, one-line headings, matching block heights */
-body[data-lang="en"] .en{color:inherit !important}
-body[data-lang="en"] #president blockquote .zh{display:none !important}
-body[data-lang="en"] h2 .en{font-size:.78em !important;line-height:1.22 !important;letter-spacing:.01em !important;font-weight:700}
-body[data-lang="en"] h3 .en{font-size:.9em !important;letter-spacing:.01em !important}
-body[data-lang="en"] #advantage .advl b .en{font-size:clamp(1.15rem,1.7vw,1.45rem) !important;letter-spacing:.01em !important;line-height:1.3;white-space:nowrap}
-body[data-lang="en"] #products .tg{font-size:.76rem;letter-spacing:0}
-body[data-lang="en"] #products .tg-label{letter-spacing:.02em}
-body[data-lang="en"] #president blockquote .en{border-top:0;margin-top:0;padding-top:0;font-size:1.15em;font-weight:700;line-height:1.7}
-body[data-lang="en"] #markets .chip,body[data-lang="en"] #markets .chip *{overflow-wrap:normal !important;word-break:normal !important;white-space:nowrap}
-body[data-lang="en"] #markets .flags .chip{padding:6px 8px;font-size:13.5px}
-body[data-lang="en"] #markets .flags .chip>span{gap:5px}
-@media (max-width:768px){
-body[data-lang="en"] .sub .co{display:none}
-body[data-lang="en"] #products .tg{font-size:.7rem;padding:2px 8px}
-body[data-lang="en"] #products .tags{gap:5px}
-body[data-lang="en"] #products h3 .en{font-size:.86em !important}
-body[data-lang="en"] #products .wrap>p.en{font-size:.76rem}
-body[data-lang="en"] #markets .mk-g p.en{font-size:.82rem}
-body[data-lang="en"] #markets .flags .chip{font-size:12.5px}
-body[data-lang="en"] #advantage .advl b .en{font-size:1.05rem !important;white-space:normal}
-body[data-lang="en"] h2 .en{font-size:.84em !important}
-}
-</style>
-
-<style id="mobile-fluid">
-/* ===== 手機自適應補強 ===== */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-img,video,svg{max-width:100%}
-body{overflow-x:hidden}
-/* 瀏海/圓角螢幕左右安全區 */
-@supports(padding:max(0px)){.bar{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}}
-/* 首屏：動態視窗高度，避免手機網址列伸縮造成跳動 */
-#hero{min-height:100vh;min-height:100svh}
-/* 國家標籤：不斷行、字級隨螢幕縮放 */
-#markets .chip{white-space:nowrap}
-#markets .flags{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:10px}
-#markets .chip{min-width:0;font-size:clamp(.82rem,3.6vw,.95rem);padding:6px clamp(8px,2.6vw,16px)}
-#markets .chip .zh,#markets .chip .en{min-width:0;overflow:hidden;text-overflow:ellipsis}
-#markets .iso{width:2.2em;height:2.2em;margin-right:clamp(5px,1.8vw,9px)}
-/* 平板直向 */
-@media(min-width:601px) and (max-width:1024px){
-  section{padding-left:clamp(24px,5vw,48px);padding-right:clamp(24px,5vw,48px)}
-  #markets .flags{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
-}
-/* 一般手機 */
-@media(max-width:600px){
-  section{padding-left:clamp(14px,4.6vw,22px);padding-right:clamp(14px,4.6vw,22px)}
-  h1,h2,h3{overflow-wrap:anywhere;word-break:keep-all}
-  p,li{overflow-wrap:anywhere}
-  .stats b{font-size:clamp(2rem,9.5vw,2.8rem)}
-  .stats div{padding:0 clamp(8px,3vw,18px)}
-  button,.btn,.catbtn,nav a,.ddb,.lang button{min-height:40px}
-  .mdl{padding:12px}
-}
-/* 小螢幕手機（≤380px）：浮動按鈕縮小、避免遮住內容 */
-@media(max-width:380px){
-  .fab{right:10px;gap:8px}
-  .fab a,.fab button{width:44px;height:44px}
-  .fab svg{width:24px;height:24px}
-  .stats b{font-size:clamp(1.8rem,9vw,2.2rem)}
-  nav a,.ddb{padding:9px 10px}
-  .lang button{padding:6px 10px}
-}
-/* 大螢幕手機（≥415px）內容不過度拉寬 */
-@media(min-width:415px) and (max-width:600px){
-  .portrait,.pfig{margin-left:auto;margin-right:auto}
-}
-/* 手機橫向：高度很矮，壓縮首屏與浮動按鈕 */
-@media(max-height:480px) and (orientation:landscape){
-  #hero{min-height:auto;padding-top:84px;padding-bottom:40px}
-  .fab{flex-direction:row;gap:8px}
-  .fab a,.fab button{width:42px;height:42px}
-  .fab svg{width:22px;height:22px}
-  section{padding-top:48px;padding-bottom:48px}
-}
-</style>
-
-<style id="round-9">
-/* 1 英文版首頁只顯示英文公司名 */
-body[data-lang="en"] #hero h1 .cn{display:none !important}
-body[data-lang="en"] #hero h1 .enm{display:block !important;white-space:normal !important;text-transform:none !important;font-family:"Playfair Display","Noto Serif TC",Georgia,serif !important;font-weight:700 !important;font-size:clamp(1.8rem,3.6vw,3.1rem) !important;letter-spacing:.03em !important;line-height:1.15 !important;margin-top:0 !important;background:linear-gradient(180deg,#fff3bd,#e0b93e 55%,#a47c16);-webkit-background-clip:text;background-clip:text;color:transparent !important;filter:drop-shadow(0 6px 20px rgba(0,0,0,.6))}
-body[data-lang="en"] #hero h1 .enm .mb{display:inline !important}
-body[data-lang="en"] #hero .sub .co{display:none}
-/* 2 頁底一行、字縮小 */
-footer .fl1{white-space:nowrap !important;font-size:12px !important;line-height:1.6 !important;letter-spacing:0 !important}
-@media (max-width:768px){
-  body[data-lang="en"] #hero h1 .enm{white-space:nowrap !important;font-size:clamp(1.3rem,6.8vw,2.2rem) !important;text-align:center}
-  footer .fl1{font-size:clamp(8px,calc((100vw - 28px)/36),11px) !important}
-  footer .fl1 .fnm{display:none !important}
-  /* 8 首頁副標兩行 */
-  #hero .herotxt>p:not(.k):not(.sub) .zh{white-space:nowrap !important;font-size:min(.96rem,calc((100vw - 40px)/21.8)) !important;letter-spacing:0 !important}
-  /* 9 圖庫膠囊比例 */
-  .gal figcaption{left:8px !important;right:auto !important;bottom:8px !important;width:max-content !important;max-width:calc(100% - 16px) !important;padding:5px 12px !important;border-radius:999px !important;font-size:.78rem !important;line-height:1.3 !important;letter-spacing:.04em !important;white-space:nowrap !important}
-  /* 10 放大圖關閉鈕 */
-  .lbx button{-webkit-appearance:none;appearance:none;padding:0 !important;margin:0;display:flex !important;align-items:center;justify-content:center;width:40px !important;height:40px !important;min-width:0 !important;min-height:0 !important;aspect-ratio:1/1;box-sizing:border-box;border-radius:50% !important;font-size:22px !important;line-height:1 !important}
-  .lbx-x{top:calc(12px + env(safe-area-inset-top,0px)) !important;right:12px !important}
-  .lbx-p{left:8px !important;margin-top:-20px !important}.lbx-n{right:8px !important;margin-top:-20px !important}
-  /* 11 董事長照片閃爍 */
-  .pfig img{filter:none !important;-webkit-filter:none !important;box-shadow:0 0 0 1px rgba(158,123,47,.85),0 16px 28px rgba(60,40,0,.2) !important;-webkit-transform:translateZ(0);transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
-  /* 12 董事長內文字級一致 */
-  .pres .zh p,.pres .zh p:first-child{font-size:.95rem !important}
-  .pres .en p,.pres .en p:first-child{font-size:.86rem !important}
-  .pres .zh p strong,.pres .en p strong{font-size:inherit !important}
-}
-</style>
-<style id="round-10">
-/* 1 英文版首頁公司名放大（電腦版三行、手機版兩行） */
-body[data-lang="en"] #hero h1 .enm{font-size:clamp(2.4rem,4.6vw,4rem) !important;line-height:1.12 !important;letter-spacing:.02em !important;white-space:nowrap !important}
-@media (min-width:769px){
-  /* 2 網頁版最後一行版權放大 */
-  footer .fl1{font-size:16px !important;line-height:1.8 !important;letter-spacing:.02em !important}
-  /* 3 英文段落字級與中文一致 */
-  body[data-lang="en"] p.en{font-size:1em;letter-spacing:.02em}
-}
-/* 3 英文版首頁副標、說明與中文字級一致 */
-body[data-lang="en"] #hero .sub .en{font-size:inherit !important;font-weight:inherit !important;line-height:inherit !important}
-body[data-lang="en"] #hero .herotxt>p .en{font-size:inherit !important;line-height:inherit !important}
-@media (max-width:768px){
-  body[data-lang="en"] #hero h1 .enm{font-size:clamp(1.5rem,7.6vw,2.6rem) !important;white-space:nowrap !important;text-align:center}
-  /* 5 手機版「續發」「國際貿易」放大 */
-  #hero h1 .cn{font-size:clamp(3.6rem,20vw,5.4rem) !important;line-height:1.08 !important;letter-spacing:.1em !important}
-  #hero h1 .cn2{font-size:.8em !important;letter-spacing:.08em !important;white-space:nowrap !important}
-  /* 4 手機：英文區塊與標題一律不超出版面 */
-  body[data-lang="en"] #products .wrap>p.en,body[data-lang="en"] #markets .wrap>p.en,body[data-lang="en"] #brands .wrap>p.en{font-size:.8rem !important}
-  body[data-lang="en"] h2 .en,body[data-lang="en"] h3 .en{overflow-wrap:anywhere}
-}
-</style>
-<style id="round-11">
-/* 1 左上角 CONSTANT FORTUNE 固定一行 */
-header .bar .logo{white-space:nowrap !important}
-@media (min-width:801px){.bar{grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}}
-/* 2 英文版首頁大標再放大（電腦版） */
-@media (min-width:769px){
-  body[data-lang="en"] #hero h1 .enm{font-size:clamp(2.8rem,6vw,5.4rem) !important;line-height:1.1 !important}
-}
-/* 3 英文版三個數字與中文版同尺寸 */
-body[data-lang="en"] #hero .stats b{font-size:clamp(2.8rem,6vw,4rem)}
-body[data-lang="en"] #hero .stats div>span{font-size:15.5px}
-@media (max-width:768px){
-  body[data-lang="en"] #hero .stats b{font-size:1.9rem}
-  body[data-lang="en"] #hero .stats div>span{font-size:.78rem}
-}
-</style>
 
 
-<style id="mobile-final">
-/* 手機版最終穩定樣式：不再用 nowrap / cqw / JS 縮字，改為自然換行，字級固定 */
-html{-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}
-@media (max-width:768px){
-html,body{max-width:100%;overflow-x:hidden}
-body{font-size:16px;line-height:1.75;overflow-wrap:break-word;word-break:normal;line-break:strict}
-img,svg,video{max-width:100%}
-/* 允許換行（導覽列、語言鍵、按鈕、國碼徽章除外） */
-#hero *,#about *,#advantage *,#products *,#markets *,#president *,#gallery *,#brands *,#contact *,footer *{white-space:normal !important;overflow-wrap:break-word}
-#hero .stats b,#hero .stats div>span,.fnote .zh,.fnote .en,#president blockquote .zh,#president blockquote .en,#about .ab-quote,#about .ab-quote .zh,#about .ab-quote .en,#about .ab-quote .sub,#about .ab-cta,#markets .mk-g h3,#markets .mk-g h3 .zh,#markets .mk-g h3 .en,#products h2 .zh,#products .card h3,#products .card h3 .zh,#products .card h3 .en,.advl b .zh,.advl b .en,.ct2 .cprow a,footer .fl1,footer .fl2 a,#hero h1 .cn,#hero h1 .cn2,#hero h1 .enm{white-space:normal !important;min-width:0}
-.ct2 .cprow{flex-wrap:wrap !important}
-.ct2 .cprow a[href^="mailto"]{word-break:break-all !important;overflow-wrap:anywhere !important}
-/* 固定字級（不依賴 vw / cqw） */
-#hero h1 .cn{font-size:2.4rem !important;letter-spacing:.06em !important;line-height:1.2 !important}
-#hero h1 .cn2{font-size:1.5rem !important;line-height:1.3 !important}
-#hero h1 .enm{font-size:.8rem !important;letter-spacing:.1em !important;line-height:1.5 !important}
-#hero .sub{font-size:1.05rem !important}
-#hero .stats b{font-size:1.9rem !important}
-#hero .stats div>span{font-size:.8rem !important;letter-spacing:.04em !important}
-h2,#president h2,#products h2 .zh{font-size:1.55rem !important;line-height:1.35 !important;letter-spacing:.03em !important}
-body[data-lang="en"] h2 .en{font-size:1.3rem !important}
-h3,#values .card h3,#products .card h3{font-size:1.15rem !important;letter-spacing:.04em !important}
-.advl b .zh{font-size:1.2rem !important}
-.advl b .en,body[data-lang="en"] #advantage .advl b .en{font-size:1.05rem !important}
-.advl .n{font-size:2rem !important}
-#president blockquote,.pres blockquote{container-type:normal !important}
-body[data-lang] #president blockquote .zh,body[data-lang] #president blockquote .en{font-size:1.05rem !important;line-height:1.8 !important;letter-spacing:.02em !important}
-.fnote .zh,.fnote .en{font-size:.8rem !important;line-height:1.6 !important;letter-spacing:0 !important}
-#about .ab-quote{font-size:1.05rem !important;letter-spacing:.04em !important;line-height:1.6 !important}
-#about .ab-quote .sub{font-size:.8rem !important}
-#markets .mk-g h3{font-size:1.1rem !important}
-.ct2 .cprow a[href^="mailto"]{font-size:.9rem !important}
-footer,footer .fl1,footer .fl2 a{font-size:.82rem !important}
-.certs .cap .abbr{font-size:.95rem}.certs .cap .desc{font-size:.8rem}
-}
-</style>
-<style id="narrow-360-411">
-html,body{max-width:100%;overflow-x:hidden}
-p,h1,h2,h3,h4,li,a,span,b,small,td,th,figcaption,blockquote,code{overflow-wrap:break-word;word-break:break-word}
-img,svg,video,iframe,table,input,textarea{max-width:100%}
-@media (max-width:480px){
-.wrap,.wrap>*,.cgrid>*,.mcov>*,.adv>*,.pres>*,.grid>*,.gal>*{min-width:0;max-width:100%}
-#hero .wrap.herogrid,#about .ab-palace,.ab-intro,.mcov,.adv,.pres,.two,.mk-grid,#products .grid,.grid,#contact .cgrid,.gal,.certs,#markets .flags{grid-template-columns:minmax(0,1fr) !important}
-#hero .stats,.ab-stats{display:flex !important;flex-direction:column !important;gap:12px}
-#about .ab-chips{grid-template-columns:minmax(0,1fr) !important}
-body{font-size:clamp(14px,4vw,16px) !important}
-#hero h1 .cn{font-size:clamp(32px,10vw,40px) !important}
-#hero h1 .cn2{font-size:clamp(20px,6.4vw,26px) !important}
-#hero h1 .enm{font-size:clamp(11px,3.4vw,14px) !important}
-h2,#president h2,#products h2 .zh{font-size:clamp(20px,6.2vw,25px) !important}
-body[data-lang="en"] h2 .en{font-size:clamp(17px,5.2vw,21px) !important}
-h3,#values .card h3,#products .card h3{font-size:clamp(16px,4.8vw,19px) !important}
-p,li,#hero .sub{font-size:clamp(14px,4vw,16px) !important}
-.fnote .zh,.fnote .en,footer,footer .fl1,footer .fl2 a{font-size:clamp(12px,3.4vw,13px) !important}
-input,textarea{font-size:16px !important;width:100%;box-sizing:border-box}
-}
-</style>
-<style id="round-12">
-@media (max-width:768px){
-/* 8 首頁三個數字同一列 */
-body #hero .stats{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:0 !important}
-body #hero .stats>div{min-width:0;padding:0 4px !important}
-/* 9 首頁說明依詞組換行 */
-body #hero .herotxt>p:not(.k):not(.sub) .zh{white-space:normal !important;font-size:.95rem !important}
-body #hero .herotxt>p .zh .ph{display:inline-block;max-width:100%}
-/* 10 國家膠囊併排 */
-body #markets .mk-g .flags{display:flex !important;flex-wrap:wrap !important;gap:8px !important}
-body #markets .mk-g .flags .chip{flex:1 1 auto !important;max-width:100%;min-width:0;display:flex;align-items:center;padding:5px 10px 5px 5px !important;font-size:13px !important;letter-spacing:0 !important}
-body #markets .mk-g .flags .chip>span{gap:5px !important;font-size:13px !important;overflow:visible !important}
-/* 11 國家縮寫清楚顯示 */
-body #markets .mk-g .flags .chip b.iso{display:inline-flex !important;align-items:center;justify-content:center;flex:0 0 24px;width:24px !important;height:24px !important;min-width:24px !important;margin:0 !important;padding:0 !important;font:800 11px/1 Arial,sans-serif !important;letter-spacing:0 !important;white-space:nowrap !important;word-break:normal !important;overflow:visible !important;color:#6f551c !important;-webkit-text-fill-color:#6f551c;background:#F7F3E8 !important;border:1px solid #C9B27A !important;border-radius:50%}
-/* 12 頁底版權一行 */
-body footer{padding-left:12px !important;padding-right:12px !important}
-body footer .fl1{white-space:nowrap !important;font-size:min(11px,calc((100vw - 24px)/35.5)) !important;letter-spacing:0 !important}
-body footer .fl1 .fnm{display:none !important}
-/* 13 公司名與語言鍵同一列 */
-body header .bar{display:grid !important;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;padding-left:12px !important;padding-right:12px !important}
-body header .bar .logo{grid-area:1/1;align-self:center;white-space:nowrap !important;font-size:clamp(10px,3.3vw,13px) !important;letter-spacing:.04em !important}
-body header .bar .rt{grid-area:1/2;margin:0 !important}
-body header .bar nav{grid-area:2/1/3/3;width:100%;min-width:0}
-}
-</style>
-<style id="mfix">
-@media(max-width:700px){
-header .bar{padding-top:2px !important;padding-bottom:4px !important;row-gap:2px !important}
-#markets .flags{display:flex !important;flex-wrap:wrap !important;gap:8px !important}
-body #markets .flags .chip.chip,body #markets .flags .chip.wide.wide{width:auto !important;justify-self:start;flex:0 0 auto !important;max-width:100%;grid-column:auto !important}
-}
-</style>
+
+
 <script>
 (function(){var d=document,mq=matchMedia('(max-width:700px)');
 /* [選擇器, 最大字級, 同組統一字級] */
@@ -1655,18 +1870,6 @@ v.forEach(function(e){e.style.setProperty('width','auto','important')})})}
 addEventListener('resize',fit);addEventListener('load',fit);if(d.fonts)d.fonts.ready.then(fit);
 d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(fit,30)})});fit();})();
 </script>
-<style id="fix-a21s">
-@media(max-width:800px){
-  /* 1992 保持單行 */
-  html body #hero .stats>div>b{white-space:nowrap !important;overflow-wrap:normal !important;word-break:keep-all !important;font-size:clamp(1.35rem,7vw,1.9rem) !important;letter-spacing:0 !important}
-  /* 導覽列：公司名與語言鈕不重疊，放不下時按鈕自動換行 */
-  html body header .bar{display:flex !important;flex-wrap:wrap !important;align-items:center;column-gap:8px}
-  html body header .bar .logo{order:1;flex:0 0 auto !important;max-width:100%;overflow:visible;font-size:clamp(10px,3vw,13px) !important;letter-spacing:.02em !important}
-  html body header .bar .rt{order:2;flex:0 0 auto;margin:0 0 0 auto !important;gap:5px}
-  html body header .bar nav{order:3;flex:0 0 100% !important;width:100%;min-width:0}
-  html body header .lang button{padding:4px 7px !important}
-}
-</style>
 <script>
 (function(){var d=document,b=d.body,h=d.querySelector('header'),V='products markets advantage brands about palace values president contact'.split(' ');
 if(matchMedia('(max-width:900px)').matches){try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
@@ -1689,175 +1892,13 @@ b.forEach(function(x,k){x.addEventListener('click',function(){show(k);play()})})
 c.addEventListener('mouseenter',stop);c.addEventListener('mouseleave',play);
 show(0);play()})();
 </script>
-<style id="cover-match">
-#hero{--u:min(calc(100vw / 1344),calc(100vh / 756));position:relative;display:block;overflow:hidden;min-height:100vh;padding:0;border:0;text-align:center;background:radial-gradient(ellipse 34% 40% at 0 100%,rgba(130,100,45,.38),transparent 100%),linear-gradient(100deg,#111a2c,#172238 30%,#141d30 60%);color:#fff}
-body[data-view=home] #hero{display:block}
-#hero::before,#hero::after{content:none}
-#hero p,#hero h1{margin:0;padding:0;line-height:1.3;text-wrap:nowrap}
-#hero .zh,#hero .en{color:inherit;font-size:inherit;margin:0;line-height:inherit}
-#hero .cv-k{font-weight:700;color:#d9b86a}
-#hero .cv-t{font-family:"Noto Serif TC","Songti TC","Noto Serif CJK TC","PMingLiU",serif;font-weight:900;white-space:nowrap;background:linear-gradient(180deg,#f6e2a4,#d9b465 55%,#b08a40);-webkit-background-clip:text;background-clip:text;color:transparent}
-#hero .cv-en{font-family:"Playfair Display","Times New Roman",serif;font-weight:600;color:#d9b86a;white-space:nowrap}
-#hero .cv-sub{font-weight:700}
-#hero .cv-p{color:#e8ebf2}
-.cv-st{display:grid;grid-template-columns:repeat(3,1fr)}
-.cv-st div+div{border-left:1px solid rgba(217,184,106,.45)}
-.cv-st b{display:block;font-family:"Noto Serif TC","Playfair Display",Georgia,serif;font-weight:600;font-variant-numeric:lining-nums;color:#dcbd74;line-height:1}
-.cv-st span{display:block;color:#b9bfcc}
-.cv-btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#e6c985,#d4b166);color:#111a2c;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-.cv-btn:hover{filter:brightness(1.08)}
-.cv-btn i{font-style:normal}
-@media(min-width:901px){
-.cv-photo{position:absolute;top:calc(70 * var(--u));right:0;width:55.4%;height:calc(100% - 70 * var(--u));object-fit:cover;object-position:left center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%);mask-image:linear-gradient(90deg,transparent,#000 13%)}
-.cv-stage{position:absolute;z-index:1;left:0;top:calc((100vh - 756 * var(--u)) / 2);width:calc(692 * var(--u));height:calc(756 * var(--u))}
-.cv-stage>*{position:absolute;left:0;right:0}
-#hero .cv-k{top:calc(182 * var(--u));font-size:calc(15.5 * var(--u));letter-spacing:.05em}
-#hero .cv-t{top:calc(208 * var(--u));font-size:calc(78 * var(--u));letter-spacing:calc(2 * var(--u));text-indent:calc(2 * var(--u))}
-#hero .cv-en{top:calc(306 * var(--u));font-size:calc(20 * var(--u));letter-spacing:.11em;text-indent:.11em}
-#hero .cv-sub{top:calc(359 * var(--u));font-size:calc(21.5 * var(--u))}
-#hero .cv-p{top:calc(401 * var(--u));font-size:calc(15.6 * var(--u));line-height:calc(24 * var(--u))}
-.cv-st{top:calc(486 * var(--u));left:calc(79 * var(--u));right:auto;width:calc(531 * var(--u))}
-.cv-st b{font-size:calc(47 * var(--u));height:calc(54 * var(--u));line-height:calc(54 * var(--u))}
-.cv-st span{font-size:calc(14.5 * var(--u));margin-top:calc(2 * var(--u))}
-.cv-stage>.cv-btn{top:calc(598 * var(--u));left:calc(272 * var(--u));right:auto;width:calc(148 * var(--u));height:calc(52 * var(--u));border-radius:calc(6 * var(--u));font-size:calc(17.5 * var(--u));gap:calc(8 * var(--u))}
-/* header as in the cover artwork */
-header{--u:min(calc(100vw / 1344),calc(100vh / 756));background:rgba(14,22,39,.92);border-bottom:1.5px solid rgba(217,184,106,.65)}
-header .bar{max-width:none;height:calc(70 * var(--u));min-height:52px;padding:0 calc(102 * var(--u));gap:8px}
-header .logo{font-family:"Playfair Display","Times New Roman",serif;font-weight:700;font-size:max(12px,calc(18.5 * var(--u)));letter-spacing:.01em;color:#d9b86a;white-space:nowrap}
-header .bar nav{gap:0}
-header nav a,header .ddb{font-size:max(13px,calc(16.5 * var(--u)));font-weight:500;letter-spacing:.01em;padding:6px calc(15 * var(--u));color:#fff}
-header .lang{border:0;border-radius:0;align-items:center}
-header .lang button,header .lang button[aria-pressed="false"]{background:none;color:#d9b86a;font-size:max(13px,calc(17 * var(--u)));font-weight:700;padding:4px 0}
-header .lang button[aria-pressed="true"]{background:none;color:#b9bfcc;font-weight:500}
-header .lang button+button::before{content:"/";color:#7d8598;margin:0 calc(9 * var(--u));font-weight:400}
-body[data-lang="en"] header nav a,body[data-lang="en"] header .ddb{font-size:max(12px,calc(14.5 * var(--u)));padding:6px calc(9 * var(--u))}
-body[data-lang="en"] header .bar{padding:0 calc(40 * var(--u))}
-body[data-lang="en"] #hero .cv-sub{font-size:calc(19 * var(--u))}
-}
-@media(max-width:900px){
-#hero{min-height:auto;padding-top:var(--hh,128px)}
-.cv-stage{padding:32px 16px 36px}
-#hero .cv-k{font-size:13px;letter-spacing:.08em}
-#hero .cv-t{font-size:min(13.5vw,76px);margin-top:10px}
-#hero .cv-en{font-size:min(4vw,21px);letter-spacing:.08em;margin-top:6px}
-#hero .cv-sub{font-size:min(4.6vw,22px);margin-top:18px;text-wrap:balance}
-#hero .cv-p{font-size:14px;line-height:1.7;margin-top:12px;text-wrap:pretty}
-#hero .cv-p br{display:none}
-.cv-st{margin:24px auto;max-width:460px}
-.cv-st b{font-size:min(9vw,44px);margin-bottom:8px}
-.cv-st span{font-size:12.5px}
-.cv-btn{gap:8px;padding:14px 34px;border-radius:6px}
-body[data-view=home] #hero{display:flex;flex-direction:column}.cv-photo{display:block;order:2;width:100%;height:auto}
-}
-</style>
 <script>
 /* 點導覽列的「產品項目」「關於我們」直接前往該頁 */
 document.querySelectorAll('header .ddb').forEach(function(b){b.addEventListener('click',function(){
 var h=b.getAttribute('aria-controls')==='ddm-products'?'#products':'#about';
 if(location.hash===h)dispatchEvent(new Event('hashchange'));else location.hash=h})});
 </script>
-<style id="cover-40-60">
-@media(min-width:901px){
-#hero .cv-photo{width:40%;object-position:30% center}
-#hero .cv-stage{width:60%}
-#hero .cv-k{top:calc(146 * var(--u));font-size:calc(18 * var(--u));letter-spacing:.22em;text-indent:.22em}
-#hero .cv-t{top:calc(184 * var(--u));font-size:calc(96 * var(--u));letter-spacing:calc(14 * var(--u));text-indent:calc(14 * var(--u))}
-#hero .cv-en{top:calc(320 * var(--u));font-size:calc(23 * var(--u));letter-spacing:.26em;text-indent:.26em}
-#hero .cv-sub{top:calc(380 * var(--u));font-size:calc(25 * var(--u));letter-spacing:.12em;text-indent:.12em}
-#hero .cv-p{top:calc(434 * var(--u));font-size:calc(17.5 * var(--u));line-height:calc(33 * var(--u));letter-spacing:.08em}
-#hero .cv-st{top:calc(534 * var(--u));left:calc(50% - 320 * var(--u));width:calc(640 * var(--u))}
-#hero .cv-st span{letter-spacing:.14em}
-#hero .cv-stage>.cv-btn{top:calc(656 * var(--u));left:calc(50% - 100 * var(--u));width:calc(200 * var(--u));height:calc(56 * var(--u));letter-spacing:.14em}
-body[data-lang="en"] #hero .cv-sub{font-size:calc(21 * var(--u));letter-spacing:.06em}
-body[data-lang="en"] #hero .cv-p{letter-spacing:.03em}
-}
-/* 分頁：隱藏首頁封面，改放照片橫幅 */
-body[data-view]:not([data-view=home]) #hero{display:none}
-#pbar{display:none}
-body[data-view]:not([data-view=home]) #pbar{display:block;flex:none;position:relative;overflow:hidden;height:min(340px,calc(100vw * 440 / 1493));margin-top:var(--hh,70px);background:#0b1220;border-bottom:2px solid #d4af37}
-#pbar img{position:absolute;top:0;right:0;height:100%;width:auto;max-width:none;display:block}
-@media(min-width:1180px){#pbar img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 9%)}}
-body[data-view] #products,body[data-view] #markets,body[data-view] #advantage,body[data-view] #brands,body[data-view] #about,body[data-view] #values,body[data-view] #president,body[data-view] #contact{padding-top:40px}
-body[data-view=about] #values,body[data-view=about] #president{padding-top:72px}
-@media(max-width:700px){body[data-view]:not([data-view=home]) #pbar{height:auto;aspect-ratio:960/420}#pbar img{right:auto;left:-4.2%;width:155.5%;height:auto;top:-2%}}
-</style>
 
-<style id="pbar-v2">
-html body[data-view]:not([data-view=home]) #pbar{display:flex;align-items:center;height:auto!important;min-height:clamp(280px,23vw,400px);aspect-ratio:auto;background:radial-gradient(ellipse at 0 0,rgba(212,175,55,.2),transparent 45%),#0b1220}
-html body #pbar img{position:absolute;top:0;right:0;left:auto;width:50%;height:100%;object-fit:cover;object-position:50% 40%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
-html body #pbar ul{position:relative;list-style:none;margin:0;padding:24px 0 24px clamp(20px,4.5vw,90px);width:62%;text-align:left}
-html body #pbar li{padding:clamp(12px,1.3vw,22px) 0}
-html body #pbar li+li{border-top:1px solid;border-image:linear-gradient(90deg,rgba(226,192,104,.6),transparent) 1}
-html body #pbar strong{display:block;color:#fff;font:700 clamp(1rem,2.4vw,2.7rem)/1.2 Roboto,"Helvetica Neue",Arial,sans-serif}
-html body #pbar em{font-style:normal;color:#e2c068}
-html body #pbar span{display:block;margin-top:6px;color:#d9c48e;font-size:clamp(.85rem,1.4vw,1.55rem);letter-spacing:.14em}
-@media(max-width:700px){html body #pbar img{width:75%;opacity:.35}html body #pbar ul{width:100%;padding-right:16px}html body #pbar strong{font-size:clamp(.88rem,4.2vw,1.3rem)}}
-</style>
-<style id="ptable-css">
-html body #ptable{margin:64px auto 0;text-align:left;background:#0e1424;border:1px solid rgba(226,192,104,.55);border-radius:10px;overflow:hidden}
-html body #ptable h3{margin:0;padding:22px;text-align:center;font-size:clamp(1.3rem,2.4vw,1.8rem);letter-spacing:.18em;color:#f3d97a;border-bottom:2px solid #d4af37}
-#ptable .pt-row{display:grid;grid-template-columns:minmax(190px,26%) 1fr}
-#ptable .pt-row+.pt-row{border-top:1px solid rgba(226,192,104,.25)}
-#ptable .pt-cat{padding:24px;background:#151c32;border-right:1px solid rgba(226,192,104,.35)}
-#ptable .pt-cat b{font:900 2rem/1 "Noto Serif TC","PMingLiU",serif;color:#d4af37}
-html body #ptable h4{margin:10px 0 6px;font-size:1.15rem;color:#fff}
-#ptable small{color:#a9a38f;font-size:.9rem}
-html body #ptable ul{list-style:none;margin:0;padding:24px;columns:150px;column-gap:22px;align-self:center}
-html body #ptable ul li{break-inside:avoid;margin:0;padding:6px 0;color:#f1ead7;font-size:1rem;border-bottom:1px solid rgba(226,192,104,.18)}
-html body #ptable ul li::before{content:"◆";color:#d4af37;font-size:.55em;margin-right:8px;vertical-align:middle}
-@media(max-width:700px){#ptable .pt-row{grid-template-columns:1fr}#ptable .pt-cat{border-right:0;display:flex;align-items:center;gap:14px;padding:16px}html body #ptable ul{padding:16px;columns:2}}
-</style>
-<style id="ptable-big">
-html body #ptable>h3{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif !important;font-weight:900;font-size:clamp(1.7rem,3.4vw,2.5rem) !important;letter-spacing:.12em !important}
-html body #ptable .pt-cat b{font-size:2.6rem}
-html body #ptable .pt-cat h4{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:900;font-size:clamp(1.35rem,2.2vw,1.65rem) !important;letter-spacing:.08em;line-height:1.4}
-html body #ptable ul li{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:600;font-size:clamp(1.15rem,1.7vw,1.3rem) !important;letter-spacing:.05em;line-height:1.6;padding:8px 0}
-</style>
-<style>
-@media(min-width:1150px){
-header .bar nav{column-gap:14px}
-body[data-lang="en"] header nav a,body[data-lang="en"] header .ddb{padding-left:max(10px,calc(14 * var(--u)));padding-right:max(10px,calc(14 * var(--u)))}
-}
-html body #ptable ul.en{columns:240px;column-gap:18px}
-html body #ptable ul.en li{font-size:1.02rem !important;letter-spacing:0;white-space:nowrap}
-html body #ptable .pt-cat h4 .en{white-space:nowrap;font-size:1.1rem;letter-spacing:0}
-body[data-lang="en"] #ptable .pt-row{grid-template-columns:minmax(280px,26%) 1fr}
-@media(max-width:700px){body[data-lang="en"] #ptable .pt-row{grid-template-columns:1fr}html body #ptable ul.en{columns:240px}}
-</style>
-<style id="round-13">
-/* ===== 第十三輪修改 ===== */
-/* 1. 英文版首頁：不顯示中文公司名，英文名放大（三行） */
-body[data-lang="en"] #hero .cv-t{display:none !important}
-body[data-lang="en"] #hero .cv-en span{display:block}
-body[data-lang="en"] #hero .cv-en{font-weight:700;line-height:1.12 !important;letter-spacing:.04em !important;text-indent:0 !important;font-size:min(8.6vw,56px) !important;margin-top:10px;background:linear-gradient(180deg,#fffbe6 0%,#ffe58f 30%,#f0b92b 58%,#c98f12 72%,#ffe9a0 100%);-webkit-background-clip:text;background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
-@media(min-width:901px){body[data-lang="en"] #hero .cv-en{top:calc(212 * var(--u)) !important;margin:0;font-size:calc(52 * var(--u)) !important;line-height:1.14 !important}
-body[data-lang="en"] #hero .cv-sub{top:calc(400 * var(--u))}body[data-lang="en"] #hero .cv-p{top:calc(436 * var(--u))}
-body[data-lang="en"] .cv-st{top:calc(510 * var(--u))}body[data-lang="en"] .cv-stage>.cv-btn{top:calc(618 * var(--u))}}
-/* 2. 英文版表頭／橫幅／標籤不出現中文 */
-#pbar span>.zh,#pbar span>.en{color:inherit;font-size:inherit;margin:0;line-height:inherit}
-html body[data-lang="en"] #pbar span>.zh,html body[data-lang="zh"] #pbar span>.en{display:none !important}
-body[data-lang="en"] .pfig .nm{display:none !important}
-body[data-lang="en"] .globe .lbl-tw text:first-of-type,body[data-lang="en"] .globe .lbl-cn text:first-of-type{display:none}
-body[data-lang="en"] .globe .lbl-tw text+text,body[data-lang="en"] .globe .lbl-cn text+text{font-size:15px;font-weight:700;transform:translateY(-7px)}
-/* 3. 中文版產品主項目一律一行 */
-body[data-lang="zh"] #products .card h3 br{display:none !important}
-html body[data-lang="zh"] #products .card h3,html body[data-lang="zh"] #products .card h3 .zh{white-space:nowrap !important;word-break:keep-all !important;overflow-wrap:normal !important;font-size:min(1.2rem,4.7vw) !important;letter-spacing:.02em !important}
-html body[data-lang="zh"] #ptable h4,html body[data-lang="zh"] #ptable h4 .zh{white-space:nowrap !important;word-break:keep-all !important;overflow-wrap:normal !important;font-size:min(1.12rem,5vw) !important;letter-spacing:0 !important}
-body[data-lang="zh"] .ddm a .zh{white-space:nowrap}
-@media(min-width:601px){html body #ptable .pt-row{grid-template-columns:minmax(240px,28%) 1fr}}
-html body[data-lang="en"] #ptable h4 .en{white-space:normal}
-html body[data-lang="en"] #markets .flags .chip>span,html body[data-lang="en"] #markets .flags .chip>span .en{overflow:visible !important;font-size:12px !important;gap:3px !important}
-/* 4. 金色字：公司中英文名、電子型錄按鈕、導覽列 CONSTANT FORTUNE（其餘維持原樣） */
-html body #hero .cv-t,html body #hero .cv-en,html body header .bar .logo{background:linear-gradient(180deg,#fff8d6 0%,#ffe27a 34%,#eeb521 60%,#c38a0c 76%,#ffe490 100%);-webkit-background-clip:text;background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent}
-html body #hero .cv-t,html body #hero .cv-en{filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
-html body #hero .cv-btn{background:linear-gradient(135deg,#fff3b8 0%,#ffd24a 34%,#dc9f12 68%,#ffe27a 100%);color:#2b1a03;border:1px solid #fff0b0;box-shadow:0 0 14px rgba(255,196,50,.45),0 6px 18px rgba(0,0,0,.3)}
-/* 5. 手機（含 Galaxy A21s 412px／360px）不超出版面 */
-@media(max-width:900px){
- html body #hero .cv-stage{box-sizing:border-box;width:100%;max-width:100%}
- html body #hero .cv-en{white-space:normal}
- html body[data-lang="zh"] #hero .cv-en{font-size:min(3.8vw,21px) !important;letter-spacing:.05em !important}
-}
-</style>
 <script>
 /* 英文版：表單提示與分頁標題只顯示英文 */
 (function(){var d=document,t0=d.title;
@@ -1866,34 +1907,22 @@ function clean(e){if(d.body.dataset.lang!=='en')return;var w=d.createTreeWalker(
 function title(){d.title=d.body.dataset.lang==='en'?'Constant Fortune International | Shoe Materials Supplier in Taiwan':t0}
 new MutationObserver(title).observe(d.body,{attributes:true,attributeFilter:['data-lang']});title()})();
 </script>
-<style id="a21s-round-14">
-/* ===== A21s 手機版修正（僅 ≤900px，電腦版不受影響）===== */
-br.a21{display:none}
-@media(max-width:900px){
-  br.a21{display:inline}
-  /* 首頁標題：中文兩行；英文每個單字一行 */
-  html body #hero .cv-t{white-space:nowrap !important;font-size:min(17vw,84px) !important;line-height:1.15 !important;letter-spacing:.08em;text-indent:.08em}
-  html body[data-lang="en"] #hero .cv-en{font-size:min(10vw,56px) !important}
-  html body[data-lang="en"] #hero .cv-en span{white-space:nowrap}
-  html body[data-lang="en"] #hero .cv-en span:last-child{font-size:min(7.2vw,40px)}
-  /* 30+ / 60+ / 1992 與說明文字不分行 */
-  html body #hero .cv-st{grid-template-columns:repeat(3,auto);justify-content:center;width:100%}
-  html body #hero .cv-st>div{padding:0 min(2.6vw,14px);min-width:0}
-  html body #hero .cv-st b,html body #hero .cv-st span{white-space:nowrap !important;word-break:keep-all;overflow-wrap:normal}
-  html body[data-lang="en"] #hero .cv-st span{font-size:min(3vw,12.5px);letter-spacing:0}
-  /* 頁尾版權兩行，避開右下角按鈕 */
-  html body footer{padding-left:12px !important;padding-right:74px !important}
-  html body footer .fl1{font-size:min(10.5px,2.85vw) !important;line-height:1.7 !important;white-space:nowrap;margin:0}
-  /* 產品項目總表：中文縮小不分行 */
-  html body #ptable ul.zh{padding:12px 14px;column-gap:14px}
-  html body #ptable ul.zh li{font-size:min(15px,3.9vw) !important;white-space:nowrap;letter-spacing:0 !important;padding:5px 0}
-  /* 各分頁上方 CFI 橫幅：字縮小、版面縮短 */
-  html body[data-view]:not([data-view=home]) #pbar{min-height:0 !important}
-  html body #pbar ul{width:100%;padding:8px 14px}
-  html body #pbar li{padding:6px 0}
-  html body #pbar strong{font-size:min(13px,3.5vw);line-height:1.3}
-  html body #pbar span{font-size:min(11px,3vw);line-height:1.45;letter-spacing:.02em;margin-top:1px}
-}
-</style>
+<script>
+/* 小螢幕：手機把系統字體調大時，單行文字自動縮小到框內 */
+(function(){var d=document,done=[];
+function set(e){done.push([e,e.style.getPropertyValue('font-size'),e.style.getPropertyPriority('font-size')])}
+function shrink(els,over){if(!els.length||!over())return;els.forEach(set);for(var i=0;i<30&&over();i++)els.forEach(function(e){var f=parseFloat(getComputedStyle(e).fontSize);if(f>8)e.style.setProperty('font-size',(f*.95)+'px','important')})}
+function all(q){return [].slice.call(d.querySelectorAll(q)).filter(function(e){return e.getClientRects().length})}
+function wide(e){var r=d.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width}
+function fit(){done.reverse().forEach(function(x){x[0].style.setProperty('font-size',x[1],x[2])});done=[];
+if(!matchMedia('(max-width:480px)').matches)return;
+var st=d.querySelector('.cv-st');
+if(st&&st.getClientRects().length)shrink(all('.cv-st b,.cv-st span'),function(){var w=0;[].forEach.call(st.children,function(c){w+=c.getBoundingClientRect().width});return w>st.clientWidth+1});
+all('#hero .cv-t,#hero .cv-en span,#ptable li,footer .fl1').forEach(function(e){var p=e.tagName==='SPAN'?e.parentNode:e;shrink([e],function(){var c=getComputedStyle(p);return wide(e)>p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)+1})})}
+function later(){setTimeout(fit,120)}
+addEventListener('load',later);addEventListener('resize',later);addEventListener('hashchange',later);
+d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',later)});
+if(d.fonts)d.fonts.ready.then(later);later()})();
+</script>
 </body>
 </html>
