@@ -1812,5 +1812,16 @@ html body #ptable .pt-cat b{font-size:2.6rem}
 html body #ptable .pt-cat h4{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:900;font-size:clamp(1.35rem,2.2vw,1.65rem) !important;letter-spacing:.08em;line-height:1.4}
 html body #ptable ul li{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:600;font-size:clamp(1.15rem,1.7vw,1.3rem) !important;letter-spacing:.05em;line-height:1.6;padding:8px 0}
 </style>
+<style>
+@media(min-width:1150px){
+header .bar nav{column-gap:14px}
+body[data-lang="en"] header nav a,body[data-lang="en"] header .ddb{padding-left:max(10px,calc(14 * var(--u)));padding-right:max(10px,calc(14 * var(--u)))}
+}
+html body #ptable ul.en{columns:240px;column-gap:18px}
+html body #ptable ul.en li{font-size:1.02rem !important;letter-spacing:0;white-space:nowrap}
+html body #ptable .pt-cat h4 .en{white-space:nowrap;font-size:1.1rem;letter-spacing:0}
+body[data-lang="en"] #ptable .pt-row{grid-template-columns:minmax(280px,26%) 1fr}
+@media(max-width:700px){body[data-lang="en"] #ptable .pt-row{grid-template-columns:1fr}html body #ptable ul.en{columns:240px}}
+</style>
 </body>
 </html>
