@@ -1741,131 +1741,6 @@ p, li, h1, h2, h3, a, button { overflow-wrap:anywhere; }
 
 <style id="hero-all-screen-layout-fix-v2">
 /* Desktop and laptop: use natural vertical flow instead of fixed top coordinates. */
-@media (min-width:901px) {
-  body[data-view="home"] #hero {
-    min-height: min(900px, 100vh) !important;
-    height: auto !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    position: relative !important;
-    overflow: hidden !important;
-    padding: max(112px, calc(var(--hh, 70px) + 42px)) 3.5vw 56px !important;
-  }
-  body[data-view="home"] #hero .cv-photo {
-    position: absolute !important;
-    top: max(70px, var(--hh, 70px)) !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    width: 42% !important;
-    height: calc(100% - max(70px, var(--hh, 70px))) !important;
-    object-fit: cover !important;
-    object-position: 30% center !important;
-  }
-  body[data-view="home"] #hero .cv-stage {
-    position: relative !important;
-    z-index: 2 !important;
-    inset: auto !important;
-    width: 58% !important;
-    max-width: 850px !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 24px clamp(18px, 2.8vw, 48px) 28px 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 0 !important;
-    text-align: center !important;
-  }
-  body[data-view="home"] #hero .cv-stage > * {
-    position: static !important;
-    inset: auto !important;
-    transform: none !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    text-indent: 0 !important;
-    white-space: normal !important;
-  }
-  body[data-view="home"] #hero .cv-k {
-    margin: 0 0 14px !important;
-    line-height: 1.5 !important;
-    font-size: clamp(13px, 1.25vw, 18px) !important;
-    letter-spacing: .16em !important;
-  }
-  body[data-view="home"] #hero .cv-t {
-    margin: 0 0 10px !important;
-    font-size: clamp(48px, 6.2vw, 88px) !important;
-    line-height: 1.16 !important;
-    letter-spacing: .06em !important;
-  }
-  body[data-view="home"] #hero .cv-en {
-    display: block !important;
-    margin: 0 auto 22px !important;
-    font-family: "Playfair Display", Georgia, serif !important;
-    font-size: clamp(34px, 4.2vw, 60px) !important;
-    line-height: 1.16 !important;
-    letter-spacing: .035em !important;
-    text-indent: 0 !important;
-    white-space: normal !important;
-    overflow-wrap: normal !important;
-    color: #e2c068 !important;
-  }
-  body[data-view="home"] #hero .cv-en span { display: inline !important; white-space: normal !important; }
-  body[data-view="home"] #hero .cv-en span:last-child { display: block !important; margin-top: 2px !important; }
-  body[data-view="home"] #hero .cv-sub {
-    margin: 0 0 12px !important;
-    font-size: clamp(17px, 1.65vw, 24px) !important;
-    line-height: 1.45 !important;
-    letter-spacing: .015em !important;
-    text-wrap: balance !important;
-  }
-  body[data-view="home"] #hero .cv-p {
-    margin: 0 0 8px !important;
-    font-size: clamp(14px, 1.15vw, 17px) !important;
-    line-height: 1.75 !important;
-    letter-spacing: 0 !important;
-    text-wrap: pretty !important;
-  }
-  body[data-view="home"] #hero .cv-p br { display: none !important; }
-  body[data-view="home"] #hero .cv-st {
-    position: static !important;
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-    width: 100% !important;
-    max-width: 650px !important;
-    margin: 26px auto 24px !important;
-  }
-  body[data-view="home"] #hero .cv-st > div { min-width: 0 !important; padding: 0 5px !important; }
-  body[data-view="home"] #hero .cv-st b {
-    height: auto !important;
-    font-size: clamp(32px, 3.5vw, 50px) !important;
-    line-height: 1.2 !important;
-  }
-  body[data-view="home"] #hero .cv-st span {
-    font-size: clamp(10px, .95vw, 14px) !important;
-    line-height: 1.45 !important;
-    overflow-wrap: anywhere !important;
-  }
-  body[data-view="home"] #hero .cv-stage > .cv-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: auto !important;
-    min-width: 180px !important;
-    min-height: 50px !important;
-    padding: 12px 28px !important;
-    margin: 0 auto !important;
-    font-size: 16px !important;
-    line-height: 1.4 !important;
-  }
-}
-
-/* Tablets and phones retain the same non-overlapping natural flow. */
 @media (max-width:900px) {
   body[data-view="home"] #hero .cv-stage > * { position: static !important; }
   body[data-view="home"] #hero .cv-en { white-space: normal !important; }
@@ -2066,6 +1941,36 @@ p, li, h1, h2, h3, a, button { overflow-wrap:anywhere; }
 }
 </style>
 
+<style id="round-home-globe-footer">
+/* 1) 電腦版：首頁封面只在首頁顯示 */
+@media (min-width:901px){
+  html body[data-view]:not([data-view=home]) #hero{display:none!important}
+}
+/* 2) 手機版英文地球：CHINA / TAIWAN 放大並置中於膠囊 */
+@media (max-width:768px){
+  html body[data-lang="en"] #advantage .globe .lbl-tw>*,
+  html body[data-lang="en"] #advantage .globe .lbl-cn>*{transform-origin:0 0!important}
+  html body[data-lang="en"] #advantage .globe .lbl-tw rect,
+  html body[data-lang="en"] #advantage .globe .lbl-cn rect{transform:none!important;y:-12.5px;width:198px!important;height:63px!important;rx:31.5px}
+  html body[data-lang="en"] #advantage .globe .lbl-tw rect{x:0}
+  html body[data-lang="en"] #advantage .globe .lbl-cn rect{x:-59px}
+  html body[data-lang="en"] #advantage .globe .lbl-tw text+text,
+  html body[data-lang="en"] #advantage .globe .lbl-cn text+text{font-size:36px!important;letter-spacing:1px!important}
+  html body[data-lang="en"] #advantage .globe .lbl-tw text+text{transform:translate(40px,1px)!important}
+  html body[data-lang="en"] #advantage .globe .lbl-cn text+text{transform:translate(-19px,1px)!important}
+}
+/* 3) 手機版頁尾：整頁只保留一個捲動層，並縮短頁尾與其上方空白 */
+@media (max-width:900px){
+  html,body{overflow-x:clip!important;overflow-y:visible!important;height:auto!important;overscroll-behavior-y:none}
+  html body[data-view]{min-height:0!important}
+  html body[data-view="home"] #hero{padding-bottom:0!important}
+  html body[data-view]:not([data-view=home]) section{padding-bottom:28px!important}
+  html body[data-view="about"] #about,
+  html body[data-view="about"] #gallery,
+  html body[data-view="about"] #values{padding-bottom:0!important}
+  html body footer{margin:0!important;padding-top:14px!important;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
+}
+</style>
 </head>
 <body data-lang="zh" data-view="home">
 <header><div class="bar">
@@ -2377,7 +2282,7 @@ var s=r[1];for(var i=0;i<3&&e.getBoundingClientRect().width>w;i++){s=s*w/e.getBo
 return s});
 if(r[2]){var m=Math.min.apply(null,z);v.forEach(function(e){e.style.setProperty('font-size',m+'px','important')})}
 v.forEach(function(e){e.style.setProperty('width','auto','important')})})}
-addEventListener('resize',fit);addEventListener('load',fit);if(d.fonts)d.fonts.ready.then(fit);
+var lw=innerWidth;addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;fit()}});addEventListener('hashchange',function(){setTimeout(fit,90)});addEventListener('load',fit);if(d.fonts)d.fonts.ready.then(fit);
 d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(fit,30)})});fit();})();
 </script>
 <script>
@@ -2430,7 +2335,7 @@ var st=d.querySelector('.cv-st');
 if(st&&st.getClientRects().length)shrink(all('.cv-st b,.cv-st span'),function(){var w=0;[].forEach.call(st.children,function(c){w+=c.getBoundingClientRect().width});return w>st.clientWidth+1});
 all('#hero .cv-t,#hero .cv-en span,#ptable li,footer .fl1').forEach(function(e){var p=e.tagName==='SPAN'?e.parentNode:e;shrink([e],function(){var c=getComputedStyle(p);return wide(e)>p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)+1})})}
 function later(){setTimeout(fit,120)}
-addEventListener('load',later);addEventListener('resize',later);addEventListener('hashchange',later);
+var lw=innerWidth;addEventListener('load',later);addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;later()}});addEventListener('hashchange',later);
 d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',later)});
 if(d.fonts)d.fonts.ready.then(later);later()})();
 </script>
