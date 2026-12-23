@@ -2340,23 +2340,7 @@ function clean(e){if(d.body.dataset.lang!=='en')return;var w=d.createTreeWalker(
 function title(){d.title=d.body.dataset.lang==='en'?'Constant Fortune International | Shoe Materials Supplier in Taiwan':t0}
 new MutationObserver(title).observe(d.body,{attributes:true,attributeFilter:['data-lang']});title()})();
 </script>
-<script>
-/* 小螢幕：手機把系統字體調大時，單行文字自動縮小到框內 */
-(function(){var d=document,done=[];
-function set(e){done.push([e,e.style.getPropertyValue('font-size'),e.style.getPropertyPriority('font-size')])}
-function shrink(els,over){if(!els.length||!over())return;els.forEach(set);for(var i=0;i<30&&over();i++)els.forEach(function(e){var f=parseFloat(getComputedStyle(e).fontSize);if(f>8)e.style.setProperty('font-size',(f*.95)+'px','important')})}
-function all(q){return [].slice.call(d.querySelectorAll(q)).filter(function(e){return e.getClientRects().length})}
-function wide(e){var r=d.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width}
-function fit(){done.reverse().forEach(function(x){x[0].style.setProperty('font-size',x[1],x[2])});done=[];
-if(!matchMedia('(max-width:480px)').matches)return;
-var st=d.querySelector('.cv-st');
-if(st&&st.getClientRects().length)shrink(all('.cv-st b,.cv-st span'),function(){var w=0;[].forEach.call(st.children,function(c){w+=c.getBoundingClientRect().width});return w>st.clientWidth+1});
-all('#hero .cv-t,#hero .cv-en span,#ptable li,footer .fl1').forEach(function(e){var p=e.tagName==='SPAN'?e.parentNode:e;shrink([e],function(){var c=getComputedStyle(p);return wide(e)>p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)+1})})}
-function later(){setTimeout(fit,120)}
-var lw=innerWidth;addEventListener('load',later);addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;later()}});addEventListener('hashchange',later);
-d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',later)});
-if(d.fonts)d.fonts.ready.then(later);later()})();
-</script>
+
 <style id="round-15">
 /* ===== 第十五輪（僅電腦版 ≥901px）===== */
 @media (min-width:901px){
@@ -2372,17 +2356,65 @@ if(d.fonts)d.fonts.ready.then(later);later()})();
  html body[data-lang="zh"] #ptable ul.zh li{white-space:nowrap !important;font-size:clamp(13px,calc(2.5vw - 9.5px),1.3rem) !important}
 }
 </style>
+
+<style id="rwd-autofit">
+/* 中文版只顯示中文、英文版只顯示英文（首頁三個數字） */
+html body[data-lang="zh"] #hero .cv-st span.en,
+html body[data-lang="en"] #hero .cv-st span.zh{display:none !important}
+html body #hero .cv-st>div{min-width:0}
+html body #ptable .pt-row>*{min-width:0}
+html body #products .card h3{max-width:100%}
+html body #ptable .pt-cat h4{min-width:0;flex:1 1 auto;max-width:100%}
+</style>
 <script>
-/* 電腦版中文首頁：字型寬度因瀏覽器／系統而異，超出欄寬時自動縮小 */
-(function(){var d=document;
-function fit(){var p=d.querySelector('#hero .cv-en');if(!p||!matchMedia('(min-width:901px)').matches)return;
-if(p.dataset.fit){p.style.removeProperty('font-size');delete p.dataset.fit}
-if(d.body.dataset.lang!=='zh'||!p.getClientRects().length)return;
-var a=p.children[0],b=p.children[1];
-for(var i=0;i<30&&b.offsetTop>a.offsetTop+2;i++){p.style.setProperty('font-size',parseFloat(getComputedStyle(p).fontSize)*.96+'px','important');p.dataset.fit=1}}
-function later(){setTimeout(fit,150)}
-addEventListener('load',later);addEventListener('resize',later);addEventListener('hashchange',later);
-d.querySelectorAll('.lang button').forEach(function(e){e.addEventListener('click',later)});
+/* 依實際寬度自動縮放：系統字體放大、不同手機／瀏覽器字型時，文字不超出框 */
+(function(){var d=document,saved=[],timer;
+function all(q){return [].slice.call(d.querySelectorAll(q)).filter(function(e){return e.getClientRects().length})}
+function put(e,k,v){saved.push([e,k,e.style.getPropertyValue(k),e.style.getPropertyPriority(k)]);e.style.setProperty(k,v,'important')}
+function restore(){while(saved.length){var x=saved.pop();if(x[2])x[0].style.setProperty(x[1],x[2],x[3]);else x[0].style.removeProperty(x[1])}}
+function inner(e){var c=getComputedStyle(e);return e.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)}
+function block(e){while(getComputedStyle(e).display==='inline')e=e.parentNode;return e}
+function textW(e){var r=d.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width}
+/* 元素內容超出可用寬度的比例（>1 代表爆框） */
+function ratio(e){var b=block(e),p=b.parentNode,box=e.closest('.pt-cat,.card'),max=Math.min(inner(b),inner(p),box?inner(box):1e5,d.documentElement.clientWidth-16);
+var w=b===e&&e.tagName==='LI'?e.scrollWidth-(e.clientWidth-inner(e)):textW(e);return w/Math.max(max,1)}
+/* 同一組文字一起縮小，直到全部放得下 */
+function shrink(els,min,measure){if(!els.length)return true;measure=measure||function(){return Math.max.apply(null,els.map(ratio))};
+els.forEach(function(e){put(e,'white-space','nowrap')});
+var r=measure();if(r<=1.005)return true;
+var size=els.map(function(e){return parseFloat(getComputedStyle(e).fontSize)});
+els.forEach(function(e){put(e,'letter-spacing','0px')});
+for(var i=0;i<30&&(r=measure())>1.005;i++){var k=Math.min(.95,1/r),moved=false;
+els.forEach(function(e,n){var s=Math.max(min,size[n]*k);if(s<size[n])moved=true;size[n]=s;put(e,'font-size',s+'px')});
+if(!moved)break}
+return measure()<=1.005}
+function wrap(els){els.forEach(function(e){put(e,'white-space','normal')})}
+function each(q,min){all(q).forEach(function(e){if(!shrink([e],min))wrap([e])})}
+function fit(){restore();
+var lang=d.body.dataset.lang,wide=matchMedia('(min-width:901px)').matches;
+/* 首頁 */
+each('#hero .cv-k span',9);each('#hero .cv-t',20);each('#hero .cv-sub span',11);each('#hero .cv-btn',10);
+var en=all('#hero .cv-en span');
+if(wide&&lang==='zh'&&en.length===3){var p=en[0].parentNode;
+shrink([p],14,function(){return Math.max(textW(en[0])+textW(en[1])+parseFloat(getComputedStyle(p).fontSize)*.4,textW(en[2]))/Math.max(inner(p),1)})}
+else if(en.length)shrink(en,12);
+[all('#hero .cv-st b'),all('#hero .cv-st span')].forEach(function(g){if(!shrink(g,9))wrap(g)});
+each('footer .fl1',9);
+/* 電腦版選單：放不下時縮小，避免蓋到語言切換 */
+var nav=d.querySelector('header nav');
+if(wide&&nav)shrink(all('header nav>a,header nav>button'),11,function(){return nav.scrollWidth/Math.max(nav.clientWidth,1)});
+/* 產品卡片標題與總表 */
+each('#products .card h3 span',12);each('#ptable>h3 span',14);var hs=all('#ptable h4 span');if(!shrink(hs,13))wrap(hs);
+var uls=all('#ptable ul'),lis=all('#ptable li');
+if(!shrink(lis,13)){/* 字太大放不下：減少欄數，而不是把字縮到看不清 */
+var n=Math.min(3,parseInt(getComputedStyle(uls[0]).columnCount)||2),ok=false;
+for(;n>=1&&!ok;n--){uls.forEach(function(u){put(u,'column-count',String(n));put(u,'columns','auto '+n)});ok=Math.max.apply(null,lis.map(ratio))<=1.005}
+if(!ok&&!shrink(lis,11))wrap(lis)}}
+function later(){clearTimeout(timer);timer=setTimeout(fit,160)}
+var lw=innerWidth;
+addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;later()}});
+['load','pageshow','hashchange','orientationchange'].forEach(function(t){addEventListener(t,later)});
+d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',later)});
 if(d.fonts)d.fonts.ready.then(later);later()})();
 </script>
 </body>
