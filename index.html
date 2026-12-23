@@ -1971,6 +1971,24 @@ p, li, h1, h2, h3, a, button { overflow-wrap:anywhere; }
   html body footer{margin:0!important;padding-top:14px!important;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
 }
 </style>
+<style id="mobile-round-16">
+@media (max-width:600px){
+  /* 1. 中文首頁公司名放大 */
+  html body[data-lang="zh"][data-view="home"] #hero .cv-t{font-size:min(18.5vw,88px) !important;letter-spacing:.04em !important;text-indent:.04em !important}
+  html body[data-lang="en"] #ptable .pt-cat h4 .en{font-size:min(1.4rem,6vw) !important}
+  /* 3. 英文版產品總表：一行一個、不折行、放大 */
+  html body[data-lang="en"] #ptable ul.en{columns:1 !important;padding:14px 16px !important}
+  html body[data-lang="en"] #ptable ul.en li{font-size:min(1.25rem,5.6vw) !important;white-space:nowrap !important;overflow-wrap:normal !important;word-break:keep-all !important;letter-spacing:0 !important;line-height:1.5 !important;padding:9px 0 !important}
+}
+@media (max-width:900px){
+  /* 2. 英文版不顯示中文 */
+  html body[data-lang="en"] #hero .cv-st span.zh{display:none !important}
+  html body[data-lang="en"] .lang button[data-l="zh"]{font-size:0 !important}
+  html body[data-lang="en"] .lang button[data-l="zh"]::after{content:"ZH";font-size:13px}
+  /* 4. 手機不使用捲動淡入，避免內容停在透明狀態而呈現大片空白 */
+  html body .rv{opacity:1 !important;transform:none !important;transition:none !important}
+}
+</style>
 </head>
 <body data-lang="zh" data-view="home">
 <header><div class="bar">
@@ -2150,13 +2168,13 @@ document.querySelectorAll('.lang button').forEach(function(b){
 (function(){var f=document.getElementById('cf');if(!f)return;
 f.addEventListener('submit',function(e){e.preventDefault();
 var n=f1.value.trim(),m=f2.value.trim(),c=f3.value.trim(),t=f4.value.trim(),er=document.getElementById('cerr');
-if(!n||!/^\S+@\S+\.\S+$/.test(m)||!t){er.textContent='請填寫姓名、有效的 Email 與留言 / Please enter your name, a valid email and a message.';return}
+if(!n||!/^\S+@\S+\.\S+$/.test(m)||!t){er.textContent=(document.body.dataset.lang==='en'?'Please enter your name, a valid email and a message.':'請填寫姓名、有效的 Email 與留言');return}
 er.textContent='';
-var btn=f.querySelector('[type=submit]');btn.disabled=true;er.textContent='傳送中… / Sending…';
+var btn=f.querySelector('[type=submit]');btn.disabled=true;er.textContent=(document.body.dataset.lang==='en'?'Sending…':'傳送中…');
 var u='mailto:jinny99@ms45.hinet.net?subject='+encodeURIComponent('【Constant Fortune 合作詢問】'+n)+'&body='+encodeURIComponent(t+'\n\n---\n'+n+'\n'+m+(c?'\n'+c:''));
 fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
-.then(function(r){if(!r.ok)throw 0;f.reset();er.textContent='已成功送出，感謝您！ / Sent. Thank you!'})
-.catch(function(){er.innerHTML='傳送失敗，請改用 <a href="'+u+'">Email 聯繫</a> / Sending failed, please email us.'})
+.then(function(r){if(!r.ok)throw 0;f.reset();er.textContent=(document.body.dataset.lang==='en'?'Sent. Thank you!':'已成功送出，感謝您！')})
+.catch(function(){er.innerHTML=document.body.dataset.lang==='en'?'Sending failed. <a href="'+u+'">Email us</a>':'傳送失敗，請改用 <a href="'+u+'">Email 聯繫</a>'})
 .then(function(){btn.disabled=false});
 });})();
 (function(){var d=document;d.documentElement.classList.add('js');
@@ -2209,13 +2227,13 @@ d.getElementById('catx').addEventListener('click',close);
 m.addEventListener('click',function(x){if(x.target===m)close()});
 d.addEventListener('keydown',function(x){if(x.key==='Escape'&&!m.hidden)close()});
 f.addEventListener('submit',function(x){x.preventDefault();var v=e.value.trim();
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){er.textContent='請輸入有效的 Email / Please enter a valid email.';e.focus();return}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){er.textContent=(document.body.dataset.lang==='en'?'Please enter a valid email.':'請輸入有效的 Email');e.focus();return}
 er.textContent='';
 var u='mailto:jinny99@ms45.hinet.net?subject='+encodeURIComponent('【電子型錄索取】E-Catalog Request')+'&body='+encodeURIComponent('您好，請將電子型錄連結寄至以下信箱：\n'+v);
-var btn=f.querySelector('[type=submit]');btn.disabled=true;er.textContent='傳送中… / Sending…';
+var btn=f.querySelector('[type=submit]');btn.disabled=true;er.textContent=(document.body.dataset.lang==='en'?'Sending…':'傳送中…');
 fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
 .then(function(r){if(!r.ok)throw 0;er.textContent='';f.reset();f.hidden=true;ok.hidden=false})
-.catch(function(){er.innerHTML='傳送失敗，請改用 <a href="'+u+'">Email 索取</a> / Sending failed, please email us.'})
+.catch(function(){er.innerHTML=document.body.dataset.lang==='en'?'Sending failed. <a href="'+u+'">Email us</a>':'傳送失敗，請改用 <a href="'+u+'">Email 索取</a>'})
 .then(function(){btn.disabled=false});
 });
 })();
