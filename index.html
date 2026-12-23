@@ -1983,10 +1983,16 @@ p, li, h1, h2, h3, a, button { overflow-wrap:anywhere; }
 @media (max-width:900px){
   /* 2. 英文版不顯示中文 */
   html body[data-lang="en"] #hero .cv-st span.zh{display:none !important}
-  html body[data-lang="en"] .lang button[data-l="zh"]{font-size:0 !important}
-  html body[data-lang="en"] .lang button[data-l="zh"]::after{content:"ZH";font-size:13px}
   /* 4. 手機不使用捲動淡入，避免內容停在透明狀態而呈現大片空白 */
   html body .rv{opacity:1 !important;transform:none !important;transition:none !important}
+}
+</style>
+<style id="round-17">
+html body[data-lang="zh"] #hero .cv-p .zh{display:block}
+#hero .cv-p .zh .ln{display:block;white-space:nowrap}
+@media (max-width:900px){
+  /* 手機首頁中文介紹固定兩行 */
+  html body[data-lang="zh"] #hero .cv-p{font-size:min(15px,calc((100vw - 28px) / 22.6)) !important;letter-spacing:0 !important;max-width:none !important;width:100%;padding-left:0;padding-right:0}
 }
 </style>
 </head>
@@ -2011,7 +2017,7 @@ p, li, h1, h2, h3, a, button { overflow-wrap:anywhere; }
 <h1 class="cv-t">續發<br class="a21">國際貿易</h1>
 <p class="cv-en"><span>CONSTANT</span> <span>FORTUNE</span> <span>INTERNATIONAL</span></p>
 <p class="cv-sub"><span class="zh">彰化專業鞋材 · 機能布料外銷供應商</span><span class="en">Shoe Materials · Functional Fabrics Exporter</span></p>
-<p class="cv-p"><span class="zh">立足台灣彰化，深耕鞋材與機能布料三十餘年，<br>成為國際知名品牌信賴的供應鏈夥伴。</span><span class="en">Rooted in Changhua, Taiwan, for over thirty years in footwear <br>materials and functional fabrics, trusted by global brands.</span></p>
+<p class="cv-p"><span class="zh"><span class="ln">立足台灣彰化，深耕鞋材與機能布料三十餘年，</span><span class="ln">成為國際知名品牌信賴的供應鏈夥伴。</span></span><span class="en">Rooted in Changhua, Taiwan, for over thirty years in footwear <br>materials and functional fabrics, trusted by global brands.</span></p>
 <div class="cv-st">
 <div><b>30+</b><span class="zh">年產業經驗</span><span class="en">Years Experience</span></div>
 <div><b>60+</b><span class="zh">出口國家</span><span class="en">Countries Served</span></div>
@@ -2208,10 +2214,13 @@ var hov=matchMedia('(hover:hover)').matches;
 function closeAll(ex){pairs.forEach(function(p){if(p!==ex&&!p.m.hidden){p.m.hidden=true;p.b.setAttribute('aria-expanded','false')}})}
 pairs.forEach(function(p){var b=p.b,m=p.m,t;
 function pos(){var r=b.getBoundingClientRect(),w=m.offsetWidth,cxm=r.left+r.width/2,l=Math.max(8,Math.min(cxm-w/2,innerWidth-w-8));m.style.top=(r.bottom+10)+'px';m.style.left=l+'px';m.style.setProperty('--ax',(cxm-l)+'px')}
-function open(){closeAll(p);m.hidden=false;pos();b.setAttribute('aria-expanded','true')}
+var y0=0,t0=0;
+function open(){closeAll(p);y0=scrollY;t0=Date.now();m.hidden=false;pos();b.setAttribute('aria-expanded','true')}
 function close(){m.hidden=true;b.setAttribute('aria-expanded','false')}
 b.addEventListener('click',function(e){e.stopPropagation();if(hov){open()}else{m.hidden?open():close()}});
-d.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close()});
+d.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))close()});
+/* 往下（或往上）滑動頁面時收起下拉選單，只留上方導覽列固定；剛開啟時的自動換頁捲動不算 */
+addEventListener('scroll',function(){if(m.hidden)return;if(Date.now()-t0<500){y0=scrollY;return}if(Math.abs(scrollY-y0)>12){clearTimeout(t);close()}},{passive:true});
 m.addEventListener('click',function(e){if(e.target.closest('a'))close()});
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus()}});
 addEventListener('resize',function(){if(!m.hidden)pos()});
@@ -2399,7 +2408,7 @@ if(wide&&lang==='zh'&&en.length===3){var p=en[0].parentNode;
 shrink([p],14,function(){return Math.max(textW(en[0])+textW(en[1])+parseFloat(getComputedStyle(p).fontSize)*.4,textW(en[2]))/Math.max(inner(p),1)})}
 else if(en.length)shrink(en,12);
 [all('#hero .cv-st b'),all('#hero .cv-st span')].forEach(function(g){if(!shrink(g,9))wrap(g)});
-each('footer .fl1',9);
+each('footer .fl1',9);each('#hero .cv-p .zh .ln',9);
 /* 電腦版選單：放不下時縮小，避免蓋到語言切換 */
 var nav=d.querySelector('header nav');
 if(wide&&nav)shrink(all('header nav>a,header nav>button'),11,function(){return nav.scrollWidth/Math.max(nav.clientWidth,1)});
