@@ -2339,5 +2339,33 @@ var lw=innerWidth;addEventListener('load',later);addEventListener('resize',funct
 d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',later)});
 if(d.fonts)d.fonts.ready.then(later);later()})();
 </script>
+<style id="round-15">
+/* ===== 第十五輪（僅電腦版 ≥901px）===== */
+@media (min-width:901px){
+ /* 中文版首頁：CONSTANT FORTUNE 同一行，INTERNATIONAL 換行 */
+ html body[data-lang="zh"] #hero .cv-en{font-size:clamp(32px,3.7vw,64px) !important;letter-spacing:.02em !important}
+ html body[data-lang="zh"] #hero .cv-en span:not(:last-child){display:inline !important;font-size:inherit !important}
+ html body[data-lang="zh"] #hero .cv-en span:last-child{display:block !important;font-size:inherit !important;margin-top:0 !important}
+ /* 中文版產品項目總表：主項目放大，每個產品一行 */
+ html body[data-lang="zh"] #ptable .pt-row{grid-template-columns:minmax(290px,26%) minmax(0,1fr) !important}
+ html body[data-lang="zh"] #ptable .pt-cat{display:flex;align-items:center;padding:18px}
+ html body[data-lang="zh"] #ptable h4,html body[data-lang="zh"] #ptable h4 .zh{margin:0;font-size:clamp(23px,2.1vw,28px) !important;line-height:1.4 !important}
+ html body[data-lang="zh"] #ptable ul.zh{columns:auto !important;column-count:4 !important;column-gap:12px;padding-left:14px;padding-right:12px}
+ html body[data-lang="zh"] #ptable ul.zh li{white-space:nowrap !important;font-size:clamp(13px,calc(2.5vw - 9.5px),1.3rem) !important}
+}
+</style>
+<script>
+/* 電腦版中文首頁：字型寬度因瀏覽器／系統而異，超出欄寬時自動縮小 */
+(function(){var d=document;
+function fit(){var p=d.querySelector('#hero .cv-en');if(!p||!matchMedia('(min-width:901px)').matches)return;
+if(p.dataset.fit){p.style.removeProperty('font-size');delete p.dataset.fit}
+if(d.body.dataset.lang!=='zh'||!p.getClientRects().length)return;
+var a=p.children[0],b=p.children[1];
+for(var i=0;i<30&&b.offsetTop>a.offsetTop+2;i++){p.style.setProperty('font-size',parseFloat(getComputedStyle(p).fontSize)*.96+'px','important');p.dataset.fit=1}}
+function later(){setTimeout(fit,150)}
+addEventListener('load',later);addEventListener('resize',later);addEventListener('hashchange',later);
+d.querySelectorAll('.lang button').forEach(function(e){e.addEventListener('click',later)});
+if(d.fonts)d.fonts.ready.then(later);later()})();
+</script>
 </body>
 </html>
