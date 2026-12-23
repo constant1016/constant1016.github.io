@@ -1556,6 +1556,322 @@ br.a21{display:none}
   html body input,html body textarea{max-width:100%}
 }
 </style>
+
+<style id="responsive-final-polish">
+/* ===== Final responsive polish: English hero + Android/iPhone overflow protection ===== */
+html, body { max-width:100%; overflow-x:clip; }
+*, *::before, *::after { box-sizing:border-box; }
+img, video, iframe, svg { max-width:100%; }
+.wrap, .cv-stage, .herotxt, .card, .cta, .cgrid, .two, .pres { min-width:0; }
+p, li, h1, h2, h3, a, button { overflow-wrap:anywhere; }
+
+/* English home-page brand: larger, more prominent on desktop */
+@media (min-width:901px) {
+  html body[data-lang="en"] #hero .cv-en {
+    font-size:clamp(3.5rem,5.2vw,5rem) !important;
+    line-height:1.12 !important;
+    letter-spacing:.025em !important;
+    white-space:normal !important;
+  }
+}
+
+/* Phones, including Samsung Galaxy A21s (360px CSS viewport) and iPhone */
+@media (max-width:900px) {
+  html body[data-lang="en"] #hero .cv-en {
+    display:block; width:100%; max-width:100%; margin-left:auto; margin-right:auto;
+    font-size:clamp(1.65rem,8.8vw,3.1rem) !important;
+    line-height:1.12 !important; letter-spacing:.015em !important; text-align:center;
+    white-space:normal !important; overflow-wrap:normal !important;
+  }
+  html body[data-lang="en"] #hero .cv-en span { display:inline; white-space:nowrap; }
+  html body[data-lang="en"] #hero .cv-en span:last-child { display:block; font-size:.78em !important; margin-top:.12em; }
+  html body #hero .cv-stage { width:100%; max-width:100%; padding-left:clamp(12px,4vw,24px); padding-right:clamp(12px,4vw,24px); }
+  html body #hero .cv-p, html body #hero .cv-sub { max-width:100%; overflow-wrap:anywhere; }
+  html body #hero .cv-st { width:100%; max-width:100%; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  html body #hero .cv-st>div { min-width:0; }
+  html body #hero .cv-st span { white-space:normal !important; overflow-wrap:anywhere; line-height:1.35; }
+}
+
+@media (max-width:380px) {
+  html body[data-lang="en"] #hero .cv-en { font-size:clamp(1.55rem,8.3vw,2rem) !important; letter-spacing:0 !important; }
+  html body #hero .cv-stage { padding-left:12px; padding-right:12px; }
+  html body #hero .cv-st>div { padding-left:3px; padding-right:3px; }
+  html body #hero .cv-st b { font-size:clamp(1.7rem,8.5vw,2.2rem) !important; }
+  html body #hero .cv-st span { font-size:clamp(9px,2.8vw,11px) !important; }
+  html body footer { padding-left:10px !important; padding-right:64px !important; }
+}
+</style>
+
+
+<style id="hero-mobile-overlap-fix">
+/* Fix hero text overlap: return the mobile/tablet cover to normal document flow. */
+@media (max-width: 900px) {
+  body[data-view="home"] #hero {
+    min-height: 0 !important;
+    height: auto !important;
+    padding-top: max(110px, calc(var(--hh, 0px) + 24px)) !important;
+    padding-bottom: 42px !important;
+    overflow: hidden !important;
+  }
+  body[data-view="home"] #hero .cv-stage {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    padding: 24px clamp(14px, 4vw, 28px) 30px !important;
+    text-align: center !important;
+  }
+  body[data-view="home"] #hero .cv-stage > * {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-indent: 0 !important;
+    white-space: normal !important;
+  }
+  body[data-view="home"] #hero .cv-k {
+    margin: 0 0 12px !important;
+    line-height: 1.5 !important;
+    font-size: clamp(11px, 2.8vw, 14px) !important;
+    letter-spacing: .12em !important;
+  }
+  body[data-view="home"] #hero .cv-t {
+    margin: 0 0 10px !important;
+    font-size: clamp(42px, 11vw, 68px) !important;
+    line-height: 1.16 !important;
+    letter-spacing: .06em !important;
+  }
+  body[data-view="home"] #hero .cv-en {
+    display: block !important;
+    margin: 0 0 18px !important;
+    font-family: "Playfair Display", Georgia, serif !important;
+    font-size: clamp(21px, 5.2vw, 34px) !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    letter-spacing: .045em !important;
+    text-align: center !important;
+    color: #e2c068 !important;
+    overflow-wrap: normal !important;
+  }
+  body[data-view="home"] #hero .cv-en span {
+    display: inline !important;
+    white-space: normal !important;
+  }
+  body[data-view="home"] #hero .cv-en span:last-child {
+    display: block !important;
+    margin-top: 2px !important;
+    font-size: .9em !important;
+  }
+  body[data-view="home"] #hero .cv-sub {
+    margin: 0 0 10px !important;
+    font-size: clamp(15px, 3.8vw, 21px) !important;
+    line-height: 1.45 !important;
+    letter-spacing: .015em !important;
+    font-weight: 700 !important;
+    text-wrap: balance !important;
+  }
+  body[data-view="home"] #hero .cv-p {
+    margin: 0 auto 8px !important;
+    font-size: clamp(13px, 2.5vw, 16px) !important;
+    line-height: 1.7 !important;
+    letter-spacing: 0 !important;
+    text-wrap: pretty !important;
+  }
+  body[data-view="home"] #hero .cv-p br { display: none !important; }
+  body[data-view="home"] #hero .cv-st {
+    position: static !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin: 22px auto !important;
+    width: 100% !important;
+    max-width: 520px !important;
+  }
+  body[data-view="home"] #hero .cv-st > div {
+    min-width: 0 !important;
+    padding: 0 3px !important;
+  }
+  body[data-view="home"] #hero .cv-st b {
+    display: block !important;
+    font-size: clamp(25px, 7vw, 40px) !important;
+    line-height: 1.2 !important;
+  }
+  body[data-view="home"] #hero .cv-st span {
+    display: block !important;
+    font-size: clamp(9px, 2.5vw, 12px) !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere !important;
+  }
+  body[data-view="home"] #hero .cv-stage > .cv-btn {
+    display: inline-flex !important;
+    width: auto !important;
+    min-width: 170px !important;
+    max-width: 100% !important;
+    min-height: 48px !important;
+    margin: 4px auto 0 !important;
+    padding: 12px 24px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+  }
+}
+@media (max-width: 380px) {
+  body[data-view="home"] #hero .cv-en {
+    font-size: clamp(18px, 5.5vw, 22px) !important;
+    letter-spacing: .015em !important;
+  }
+  body[data-view="home"] #hero .cv-t {
+    font-size: clamp(38px, 11vw, 46px) !important;
+  }
+}
+</style>
+
+
+<style id="hero-all-screen-layout-fix-v2">
+/* Desktop and laptop: use natural vertical flow instead of fixed top coordinates. */
+@media (min-width:901px) {
+  body[data-view="home"] #hero {
+    min-height: min(900px, 100vh) !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    position: relative !important;
+    overflow: hidden !important;
+    padding: max(112px, calc(var(--hh, 70px) + 42px)) 3.5vw 56px !important;
+  }
+  body[data-view="home"] #hero .cv-photo {
+    position: absolute !important;
+    top: max(70px, var(--hh, 70px)) !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 42% !important;
+    height: calc(100% - max(70px, var(--hh, 70px))) !important;
+    object-fit: cover !important;
+    object-position: 30% center !important;
+  }
+  body[data-view="home"] #hero .cv-stage {
+    position: relative !important;
+    z-index: 2 !important;
+    inset: auto !important;
+    width: 58% !important;
+    max-width: 850px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 24px clamp(18px, 2.8vw, 48px) 28px 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    text-align: center !important;
+  }
+  body[data-view="home"] #hero .cv-stage > * {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-indent: 0 !important;
+    white-space: normal !important;
+  }
+  body[data-view="home"] #hero .cv-k {
+    margin: 0 0 14px !important;
+    line-height: 1.5 !important;
+    font-size: clamp(13px, 1.25vw, 18px) !important;
+    letter-spacing: .16em !important;
+  }
+  body[data-view="home"] #hero .cv-t {
+    margin: 0 0 10px !important;
+    font-size: clamp(48px, 6.2vw, 88px) !important;
+    line-height: 1.16 !important;
+    letter-spacing: .06em !important;
+  }
+  body[data-view="home"] #hero .cv-en {
+    display: block !important;
+    margin: 0 auto 22px !important;
+    font-family: "Playfair Display", Georgia, serif !important;
+    font-size: clamp(34px, 4.2vw, 60px) !important;
+    line-height: 1.16 !important;
+    letter-spacing: .035em !important;
+    text-indent: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    color: #e2c068 !important;
+  }
+  body[data-view="home"] #hero .cv-en span { display: inline !important; white-space: normal !important; }
+  body[data-view="home"] #hero .cv-en span:last-child { display: block !important; margin-top: 2px !important; }
+  body[data-view="home"] #hero .cv-sub {
+    margin: 0 0 12px !important;
+    font-size: clamp(17px, 1.65vw, 24px) !important;
+    line-height: 1.45 !important;
+    letter-spacing: .015em !important;
+    text-wrap: balance !important;
+  }
+  body[data-view="home"] #hero .cv-p {
+    margin: 0 0 8px !important;
+    font-size: clamp(14px, 1.15vw, 17px) !important;
+    line-height: 1.75 !important;
+    letter-spacing: 0 !important;
+    text-wrap: pretty !important;
+  }
+  body[data-view="home"] #hero .cv-p br { display: none !important; }
+  body[data-view="home"] #hero .cv-st {
+    position: static !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 650px !important;
+    margin: 26px auto 24px !important;
+  }
+  body[data-view="home"] #hero .cv-st > div { min-width: 0 !important; padding: 0 5px !important; }
+  body[data-view="home"] #hero .cv-st b {
+    height: auto !important;
+    font-size: clamp(32px, 3.5vw, 50px) !important;
+    line-height: 1.2 !important;
+  }
+  body[data-view="home"] #hero .cv-st span {
+    font-size: clamp(10px, .95vw, 14px) !important;
+    line-height: 1.45 !important;
+    overflow-wrap: anywhere !important;
+  }
+  body[data-view="home"] #hero .cv-stage > .cv-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 180px !important;
+    min-height: 50px !important;
+    padding: 12px 28px !important;
+    margin: 0 auto !important;
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+  }
+}
+
+/* Tablets and phones retain the same non-overlapping natural flow. */
+@media (max-width:900px) {
+  body[data-view="home"] #hero .cv-stage > * { position: static !important; }
+  body[data-view="home"] #hero .cv-en { white-space: normal !important; }
+}
+</style>
+
 </head>
 <body data-lang="zh" data-view="home">
 <header><div class="bar">
