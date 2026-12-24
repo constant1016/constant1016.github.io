@@ -2605,16 +2605,26 @@ if(d.fonts)d.fonts.ready.then(later);later()})();
 html body .pop{padding:14px}
 html body .pop,html body .pop *{letter-spacing:0!important;line-height:1.3!important}
 html body .pop b{margin-bottom:4px}html body .pop p{margin:0 0 8px}html body .pop .qr{margin-bottom:8px}html body .pop .plink{margin-bottom:8px}
-/* 聯絡資訊：滑過閃金光並跳動 */
-#contact .ct2 li.glow{cursor:pointer}
-#contact .ct2 li.glow:is(:hover,:focus-within) .ib{border-color:#ffe27a;animation:goldjump .7s ease-in-out infinite,goldflash 1.1s ease-in-out infinite}
-#contact .ct2 li.glow:is(:hover,:focus-within) .ib svg:not(.mi svg),#contact .ct2 li.glow:is(:hover,:focus-within) .mi svg{filter:drop-shadow(0 0 5px #ffd24a)}
-#contact .ct2 li.glow:is(:hover,:focus-within)>div{animation:goldjump .7s ease-in-out infinite}
-#contact .ct2 li.glow:is(:hover,:focus-within)>div :not(.cp,.cp *){color:#ffe27a!important;animation:goldtext 1.1s ease-in-out infinite}
-@keyframes goldjump{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes goldflash{0%,100%{box-shadow:0 0 6px rgba(255,210,74,.45)}50%{box-shadow:0 0 0 4px rgba(255,226,122,.35),0 0 24px #ffd24a}}
-@keyframes goldtext{0%,100%{text-shadow:0 0 2px rgba(255,210,74,.3)}50%{text-shadow:0 0 12px #ffc21f}}
-@media(prefers-reduced-motion:reduce){#contact .ct2 li.glow *{animation:none!important}}
+/* 聯絡資訊圖示：效果與右側浮動按鈕相同（電腦滑過、手機按壓） */
+#contact .ct2 li.glow{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#contact .ct2 li.glow .ib{transition:transform .2s,box-shadow .2s,background-color .2s,border-color .2s}
+@media(hover:hover){
+#contact .ct2 li.glow:is(:hover,:focus-within) .ib{background:#0e1424;border-color:#E2C068;transform:translateY(-3px);box-shadow:0 0 0 3px rgba(226,192,104,.28),0 0 24px rgba(226,192,104,.6),0 8px 20px rgba(0,0,0,.5)}
+#contact .ct2 li.glow:is(:hover,:focus-within) .ib>svg{stroke:#F3E1A6}
+#contact .ct2 li.glow:is(:hover,:focus-within) .ib .mi svg{fill:#F3E1A6}
+#contact .ct2 li.glow:is(:hover,:focus-within) .ib .mi svg circle,#contact .ct2 li.glow:is(:hover,:focus-within) .ib .mi svg text{fill:#0e1424}
+#contact .ct2 li.glow:is(:hover,:focus-within)>div>a,#contact .ct2 li.glow:is(:hover,:focus-within) .addr{color:#F3E1A6}
+}
+#contact .ct2 li.glow.press .ib{background:#0e1424;border-color:#E2C068;transform:translateY(-3px);box-shadow:0 0 0 3px rgba(226,192,104,.28),0 0 24px rgba(226,192,104,.6),0 8px 20px rgba(0,0,0,.5)}
+#contact .ct2 li.glow.press .ib>svg{stroke:#F3E1A6}
+#contact .ct2 li.glow.press .ib .mi svg{fill:#F3E1A6}
+#contact .ct2 li.glow.press .ib .mi svg circle,#contact .ct2 li.glow.press .ib .mi svg text{fill:#0e1424}
+#contact .ct2 li.glow.press>div>a,#contact .ct2 li.glow.press .addr{color:#F3E1A6}
+/* 手機版：英文「產品項目總表」主標題維持一行 */
+@media(max-width:900px){
+ html body[data-lang="en"] #ptable>h3{padding-left:8px!important;padding-right:8px!important}
+ html body[data-lang="en"] #ptable>h3>.en{display:block!important;white-space:nowrap!important;letter-spacing:0!important;font-size:min(6.4vw,30px)!important}
+}
 </style>
 <script>
 /* 手機版中文產品標題：單行、同組同字級、依螢幕寬度放到最大 */
@@ -2638,7 +2648,9 @@ d.addEventListener('click',later,true);if(d.fonts)d.fonts.ready.then(later);late
 /* 左側地址與通訊軟體：整列可點，效果與右側按鈕相同 */
 d.querySelectorAll('#contact .ct2 li').forEach(function(li){
 var b=li.querySelector('a.ib,button.ib[data-id]');if(!b)return;li.classList.add('glow');
-li.addEventListener('click',function(e){if(!e.target.closest('a,button'))b.click()})})})();
+li.addEventListener('click',function(e){if(!e.target.closest('a,button'))b.click()});
+var t;function on(){clearTimeout(t);li.classList.add('press')}function off(){clearTimeout(t);t=setTimeout(function(){li.classList.remove('press')},600)}
+li.addEventListener('touchstart',on,{passive:true});li.addEventListener('touchend',off,{passive:true});li.addEventListener('touchcancel',off,{passive:true})})})();
 </script>
 </body>
 </html>
