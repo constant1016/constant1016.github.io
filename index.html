@@ -2652,5 +2652,32 @@ li.addEventListener('click',function(e){if(!e.target.closest('a,button'))b.click
 var t;function on(){clearTimeout(t);li.classList.add('press')}function off(){clearTimeout(t);t=setTimeout(function(){li.classList.remove('press')},600)}
 li.addEventListener('touchstart',on,{passive:true});li.addEventListener('touchend',off,{passive:true});li.addEventListener('touchcancel',off,{passive:true})})})();
 </script>
+<style id="round-22">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* QR 視窗：按鈕與電話不折行 */
+html body .pop #pl,html body .pop #pv{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
+html body .pop #pv{min-width:0;overflow:hidden}
+</style>
+<script>
+(function(){var d=document;
+function put(e,p,v){e.style.setProperty(p,v,'important')}
+function over(e){var c=getComputedStyle(e),r=d.createRange();r.selectNodeContents(e);
+return r.getBoundingClientRect().width>e.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-1}
+function shrink(e,min){var s=parseFloat(getComputedStyle(e).fontSize);while(over(e)&&s>min){s-=.5;put(e,'font-size',s+'px')}return s}
+/* QR 視窗文字：放不下時自動縮字 */
+function pop(){['pl','pv'].forEach(function(i){var e=d.getElementById(i);if(!e)return;e.style.removeProperty('font-size');e.style.removeProperty('word-spacing');
+if(!e.getClientRects().length)return;if(i==='pv'&&over(e))put(e,'word-spacing','-3px');shrink(e,9)})}
+/* 手機版英文產品分類標題：先縮字維持一行；縮到 14px 仍放不下才折行 */
+function titles(){d.querySelectorAll('#ptable .pt-cat h4>.en').forEach(function(e){
+if(!matchMedia('(max-width:900px)').matches||d.body.dataset.lang!=='en'){if(e.dataset.fit){e.style.removeProperty('font-size');e.style.removeProperty('white-space');delete e.dataset.fit}return}
+if(!e.getClientRects().length)return;e.dataset.fit=1;e.style.removeProperty('font-size');
+put(e,'white-space','nowrap');shrink(e,14);if(over(e))put(e,'white-space','normal')})}
+function later(){setTimeout(pop,30);setTimeout(titles,100);setTimeout(titles,1600)}
+['load','pageshow','hashchange','resize','orientationchange'].forEach(function(t){addEventListener(t,later)});
+d.addEventListener('click',later);if(d.fonts)d.fonts.ready.then(later);later();
+/* 左側 WhatsApp 號碼：點了跳出 QR Code 視窗 */
+var b=d.querySelector('#contact .ct2 button[data-id="whatsapp"]'),a=d.querySelector('#contact .ct2 a[href^="https://wa.me/"]');
+if(b&&a)a.addEventListener('click',function(e){e.preventDefault();b.click()})})();
+</script>
 </body>
 </html>
