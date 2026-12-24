@@ -2399,16 +2399,19 @@ if(!moved)break}
 return measure()<=1.005}
 function wrap(els){els.forEach(function(e){put(e,'white-space','normal')})}
 function each(q,min){all(q).forEach(function(e){if(!shrink([e],min))wrap([e])})}
-function fit(){restore();
+function fit(){restore();heroClear();
 var lang=d.body.dataset.lang,wide=matchMedia('(min-width:901px)').matches;
 /* 首頁 */
-each('#hero .cv-k span',9);each('#hero .cv-t',20);each('#hero .cv-sub span',11);each('#hero .cv-btn',10);
+var phone=matchMedia('(max-width:900px)').matches;
+each('#hero .cv-k span',9);each('#hero .cv-btn',10);
+if(!phone){each('#hero .cv-t',20);each('#hero .cv-sub span',11)}
 var en=all('#hero .cv-en span');
 if(wide&&lang==='zh'&&en.length===3){var p=en[0].parentNode;
 shrink([p],14,function(){return Math.max(textW(en[0])+textW(en[1])+parseFloat(getComputedStyle(p).fontSize)*.4,textW(en[2]))/Math.max(inner(p),1)})}
-else if(en.length)shrink(en,12);
+else if(!phone&&en.length)shrink(en,12);
 [all('#hero .cv-st b'),all('#hero .cv-st span')].forEach(function(g){if(!shrink(g,9))wrap(g)});
 each('footer .fl1',9);each('#hero .cv-p .zh .ln',9);
+if(phone)heroFit(lang);
 /* 電腦版選單：放不下時縮小，避免蓋到語言切換 */
 var nav=d.querySelector('header nav');
 if(wide&&nav)shrink(all('header nav>a,header nav>button'),11,function(){return nav.scrollWidth/Math.max(nav.clientWidth,1)});
@@ -2420,12 +2423,43 @@ var n=Math.min(3,parseInt(getComputedStyle(uls[0]).columnCount)||2),ok=false;
 for(;n>=1&&!ok;n--){uls.forEach(function(u){put(u,'column-count',String(n));put(u,'columns','auto '+n)});ok=Math.max.apply(null,lis.map(ratio))<=1.005}
 if(!ok&&!shrink(lis,11))wrap(lis)}}
 function later(){clearTimeout(timer);timer=setTimeout(fit,160)}
+/* 手機首頁大標：依螢幕實際寬度放到最大，且不折行、不爆框（含系統字體放大） */
+var HERO='#hero .cv-t,#hero .cv-en,#hero .cv-sub>span,#hero .cv-p>.en';
+function heroClear(){[].forEach.call(d.querySelectorAll(HERO),function(e){e.style.removeProperty('font-size')})}
+/* 最寬的一行有多寬 */
+function lineW(e){var w=d.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,L={},r=d.createRange();
+while(n=w.nextNode()){if(!n.data.trim())continue;r.selectNodeContents(n);[].forEach.call(r.getClientRects(),function(q){var k=Math.round(q.top/8),l=L[k]||(L[k]=[q.left,q.right]);l[0]=Math.min(l[0],q.left);l[1]=Math.max(l[1],q.right)})}
+return Math.max.apply(null,Object.keys(L).map(function(k){return L[k][1]-L[k][0]}).concat(0))}
+function heroFit(lang){var st=d.querySelector('#hero .cv-stage');if(!st||!st.getClientRects().length)return;
+var max=Math.min(inner(st),d.documentElement.clientWidth-24);
+function size(q,cap,fill){all(q).forEach(function(e){var s=40,i,w;
+function set(){e.style.setProperty('font-size',s+'px','important')}
+set();w=lineW(e);if(!w)return;s=Math.min(cap,s*max*fill/w);set();
+for(i=0;i<4&&(w=lineW(e))>max*fill+.5;i++){s=s*max*fill/w;set()}})}
+size('#hero .cv-t',120,.97);
+size('#hero .cv-en',lang==='en'?72:48,.97);
+size('#hero .cv-sub>span',22,1);
+size('#hero .cv-p>.en',16,1)}
 var lw=innerWidth;
 addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;later()}});
 ['load','pageshow','hashchange','orientationchange'].forEach(function(t){addEventListener(t,later)});
 d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',later)});
 if(d.fonts)d.fonts.ready.then(later);later()})();
 </script>
+<style id="hero-phone-nowrap">
+/* 手機首頁：中文版「續發／國際貿易」+「CONSTANT FORTUNE／INTERNATIONAL」；英文版斷行同電腦版 */
+@media(max-width:900px){
+  html body[data-view="home"] #hero .cv-stage>.cv-t,
+  html body[data-view="home"] #hero .cv-stage>.cv-en,
+  html body[data-view="home"] #hero .cv-stage>.cv-sub{white-space:nowrap !important;text-wrap:nowrap !important}
+  html body[data-view="home"] #hero .cv-stage>.cv-sub>span{white-space:nowrap !important;text-wrap:nowrap !important}
+  html body[data-view="home"] #hero .cv-stage>.cv-en{letter-spacing:.02em !important}
+  html body[data-view="home"] #hero .cv-stage>.cv-en>span{font-size:inherit !important;white-space:nowrap !important;margin:0 !important}
+  html body[data-lang="en"][data-view="home"] #hero .cv-stage>.cv-en>span{display:block !important}
+  html body[data-lang="en"][data-view="home"] #hero .cv-stage>.cv-p>.en{display:block;white-space:nowrap !important;text-wrap:nowrap !important}
+  html body[data-lang="en"][data-view="home"] #hero .cv-stage>.cv-p>.en br{display:inline !important}
+}
+</style>
 <style id="logo-scale">
 /* 手機／平板直向：左上角公司名隨系統字體大小與螢幕寬度縮放 */
 @media(max-width:900px){
