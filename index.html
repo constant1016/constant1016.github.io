@@ -2417,7 +2417,7 @@ if(phone)heroFit(lang);
 var nav=d.querySelector('header nav');
 if(wide&&nav)shrink(all('header nav>a,header nav>button'),11,function(){return nav.scrollWidth/Math.max(nav.clientWidth,1)});
 /* 產品卡片標題與總表 */
-each('#products .card h3 span',12);each('#ptable>h3 span',14);var hs=all('#ptable h4 span');if(!shrink(hs,13))wrap(hs);
+if(!phone)each('#products .card h3 span',12);each('#ptable>h3 span',14);if(!phone){var hs=all('#ptable h4 span');if(!shrink(hs,13))wrap(hs)}
 var uls=all('#ptable ul'),lis=all('#ptable li');
 if(!shrink(lis,13)){/* 字太大放不下：減少欄數，而不是把字縮到看不清 */
 var n=Math.min(3,parseInt(getComputedStyle(uls[0]).columnCount)||2),ok=false;
@@ -2581,7 +2581,7 @@ function width(e){var r=d.createRange();r.selectNodeContents(e);return r.getBoun
 function room(e){var c=getComputedStyle(e);return e.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-2}
 function down(e,box,s){put(e,'font-size',s+'px');for(var i=0;i<30&&s>9&&width(e)>room(box);i++){s-=.5;put(e,'font-size',s+'px')}}
 function titles(){if(!matchMedia('(max-width:900px)').matches)return;var w=d.documentElement.clientWidth;
-[['#products .card h3',Math.min(24,w*.06)],['#ptable h4',Math.min(22,w*.055)]].forEach(function(x){
+[].forEach(function(x){
 d.querySelectorAll(x[0]).forEach(function(h){var e=h.querySelector('.en');if(!e||!e.getClientRects().length)return;
 put(e,'display','block');put(e,'white-space','nowrap');put(e,'overflow-wrap','normal');put(e,'word-break','keep-all');put(e,'letter-spacing','0px');down(e,h,x[1])})});
 var b=d.querySelector('#contact .fbtn');if(b&&b.getClientRects().length){var t=[].filter.call(b.children,function(k){return k.getClientRects().length})[0];
@@ -2593,6 +2593,52 @@ function later(){setTimeout(titles,500);setTimeout(titles,1200)}
 ['load','pageshow','hashchange','resize','orientationchange'].forEach(function(t){addEventListener(t,later)});
 d.addEventListener('click',function(){setTimeout(menu,30);later()},true);
 if(d.fonts)d.fonts.ready.then(later);later()})();
+</script>
+<style id="round-21">
+@media(max-width:900px){
+ html body[data-lang="zh"] #products .card h3>.en,html body[data-lang="zh"] #ptable h4>.en{display:none!important}
+ html body[data-lang="zh"] #products .card h3 br{display:none!important}
+ html body[data-lang="en"] #products .card h3,html body[data-lang="en"] #ptable .pt-cat h4{font-size:clamp(17px,5vw,21px)!important;font-weight:900!important;line-height:1.3!important;letter-spacing:0!important}
+ html body[data-lang="en"] #products .card h3>.en,html body[data-lang="en"] #ptable .pt-cat h4>.en{display:block!important;font-size:inherit!important;font-weight:900!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:break-word!important;letter-spacing:0!important;line-height:inherit!important}
+}
+/* QR 視窗：縮小行距與字距 */
+html body .pop{padding:14px}
+html body .pop,html body .pop *{letter-spacing:0!important;line-height:1.3!important}
+html body .pop b{margin-bottom:4px}html body .pop p{margin:0 0 8px}html body .pop .qr{margin-bottom:8px}html body .pop .plink{margin-bottom:8px}
+/* 聯絡資訊：滑過閃金光並跳動 */
+#contact .ct2 li.glow{cursor:pointer}
+#contact .ct2 li.glow:is(:hover,:focus-within) .ib{border-color:#ffe27a;animation:goldjump .7s ease-in-out infinite,goldflash 1.1s ease-in-out infinite}
+#contact .ct2 li.glow:is(:hover,:focus-within) .ib svg:not(.mi svg),#contact .ct2 li.glow:is(:hover,:focus-within) .mi svg{filter:drop-shadow(0 0 5px #ffd24a)}
+#contact .ct2 li.glow:is(:hover,:focus-within)>div{animation:goldjump .7s ease-in-out infinite}
+#contact .ct2 li.glow:is(:hover,:focus-within)>div :not(.cp,.cp *){color:#ffe27a!important;animation:goldtext 1.1s ease-in-out infinite}
+@keyframes goldjump{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes goldflash{0%,100%{box-shadow:0 0 6px rgba(255,210,74,.45)}50%{box-shadow:0 0 0 4px rgba(255,226,122,.35),0 0 24px #ffd24a}}
+@keyframes goldtext{0%,100%{text-shadow:0 0 2px rgba(255,210,74,.3)}50%{text-shadow:0 0 12px #ffc21f}}
+@media(prefers-reduced-motion:reduce){#contact .ct2 li.glow *{animation:none!important}}
+</style>
+<script>
+/* 手機版中文產品標題：單行、同組同字級、依螢幕寬度放到最大 */
+(function(){var d=document;
+var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function put(e,p,v){e.style.setProperty(p,v,'important')}
+function group(q){var max=ios?32:29,list=[];
+d.querySelectorAll(q).forEach(function(h){var z=h.querySelector('.zh');if(!z)return;
+[h,z].forEach(function(e){['font-size','white-space','letter-spacing'].forEach(function(p){e.style.removeProperty(p)})});
+if(matchMedia('(max-width:900px)').matches&&d.body.dataset.lang==='zh'&&z.getClientRects().length)list.push([h,z])});
+if(!list.length)return;
+var size=max;
+list.forEach(function(x){var h=x[0],z=x[1];put(h,'font-size',max+'px');put(z,'font-size','inherit');put(z,'white-space','nowrap');put(h,'white-space','nowrap');put(h,'letter-spacing','0px');put(z,'letter-spacing','0px');
+var c=getComputedStyle(h),room=h.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-6,w=z.getBoundingClientRect().width;
+if(w>room&&room>0)size=Math.min(size,Math.floor(max*room/w*2)/2)});
+list.forEach(function(x){put(x[0],'font-size',size+'px')})}
+function run(){group('#products .card h3');group('#ptable h4')}
+function later(){setTimeout(run,250);setTimeout(run,1400)}
+['load','pageshow','hashchange','resize','orientationchange'].forEach(function(t){addEventListener(t,later)});
+d.addEventListener('click',later,true);if(d.fonts)d.fonts.ready.then(later);later();
+/* 左側地址與通訊軟體：整列可點，效果與右側按鈕相同 */
+d.querySelectorAll('#contact .ct2 li').forEach(function(li){
+var b=li.querySelector('a.ib,button.ib[data-id]');if(!b)return;li.classList.add('glow');
+li.addEventListener('click',function(e){if(!e.target.closest('a,button'))b.click()})})})();
 </script>
 </body>
 </html>
