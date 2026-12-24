@@ -2129,7 +2129,7 @@ html body[data-lang="zh"] #hero .cv-p .zh{display:block}
 <h2><span class="zh">開始合作</span><span class="en">Start a Partnership</span></h2>
 <div class="cgrid">
 <ul class="ct2">
-<li><span class="ib"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b class="il"><span class="zh">地址</span><span class="en">Address</span></b><span class="zh">台灣彰化縣彰化市埔西街85號</span><span class="en">No.85, Puxi Street, Changhua City, Taiwan R.O.C.</span></div></li>
+<li><span class="ib"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b class="il"><span class="zh">地址</span><span class="en">Address</span></b><a class="maplink" href="https://maps.app.goo.gl/6CzugCNp3NvsDfhQ6" target="_blank" rel="noopener"><span class="zh">台灣彰化縣彰化市埔西街85號</span><span class="en">No.85, Puxi Street, Changhua City, Taiwan R.O.C.</span></a></div></li>
 <li><span class="ib"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><b class="il"><span class="zh">電話</span><span class="en">Phone</span></b><span class="cprow"><a href="tel:+88647112199">+886-4-7112199</a><button type="button" class="cp" data-copy="+886-4-7112199" aria-label="複製 / Copy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span class="cpt"><span class="zh">複製</span><span class="en">Copy</span></span></button></span></div></li>
 <li><span class="ib"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><b class="il gd">EMAIL</b><span class="cprow"><a href="mailto:jinny99@ms45.hinet.net">jinny99@ms45.hinet.net</a><button type="button" class="cp" data-copy="jinny99@ms45.hinet.net" aria-label="複製 / Copy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span class="cpt"><span class="zh">複製</span><span class="en">Copy</span></span></button></span></div></li>
 <li><span class="ib"><span class="mi wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.1 14.4L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5zm0 1.8a7.7 7.7 0 1 1-3.9 14.3l-.3-.2-2.7.7.7-2.6-.2-.3A7.7 7.7 0 0 1 12 4.3z"/><path d="M9 7.8c-.3 0-.7.2-1 .6-.4.5-.6 1.2-.2 2.1.5 1.2 1.7 2.8 3.2 3.9 1.3.9 2.5 1.3 3.3 1.1.6-.1 1.1-.7 1.3-1.3.1-.3 0-.5-.2-.6l-1.6-.8c-.2-.1-.4 0-.6.2l-.5.6c-.1.1-.3.2-.5.1-.8-.4-1.8-1.1-2.5-2.1-.1-.2-.1-.3 0-.5l.4-.5c.1-.2.2-.4.1-.6L9.4 8c-.1-.1-.2-.2-.4-.2z"/></svg></span></span><div><b class="il">WhatsApp</b><a href="https://wa.me/886980989139" target="_blank" rel="noopener">+886 980 989 139</a></div></li>
@@ -2536,6 +2536,8 @@ fit('footer .fl1 .cr');
 fit('#products h2>.zh',Math.min(38,w*.1));
 fit('#values .card h3>.zh',Math.min(32,w*.08),true);
 fit('#about .ab-tag');
+fit('#values .card h3>.en',Math.min(30,w*.076),true);
+fit('#contact .fbtn');
 fit('#gallery a.btn');
 fit('#contact .fnote>span')}
 function later(){clearTimeout(t1);clearTimeout(t2);t1=setTimeout(run,300);t2=setTimeout(run,900)}
@@ -2545,5 +2547,19 @@ addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;later()}}
 d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',later)});
 if(d.fonts)d.fonts.ready.then(later);later()})();
 </script>
+<style id="mobile-round-19">
+/* ===== 第十九輪 ===== */
+#contact .ct2 a.maplink{display:block;color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#D4AF37}
+@media(max-width:900px){
+  /* 中文版照片上的「企業營運總部」縮小 */
+  html body[data-lang="zh"] #about .ab-tag{font-size:.72rem !important;padding:5px 12px !important;gap:5px !important;letter-spacing:.08em !important}
+  html body[data-lang="zh"] #about .ab-tag .pin{width:12px;height:12px}
+  /* 英文版按鈕與三個理念標題不折行 */
+  html body[data-lang="en"] #contact .fbtn,html body[data-lang="en"] #contact .fbtn *,
+  html body[data-lang="en"] #values .card h3>.en{white-space:nowrap !important;word-break:keep-all !important;overflow-wrap:normal !important}
+  html body[data-lang="en"] #contact .fbtn{letter-spacing:.02em !important;padding-left:12px !important;padding-right:12px !important}
+  html body[data-lang="en"] #values .card h3>.en{letter-spacing:0 !important}
+}
+</style>
 </body>
 </html>
