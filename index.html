@@ -2438,5 +2438,28 @@ if(d.fonts)d.fonts.ready.then(later);later()})();
   html body header .bar .logo>span{font-size:min(calc(.55em + 2.3vw),5.8vw,max(22px,1.1em));white-space:nowrap}
 }
 </style>
+<style id="logo-fit">
+/* 公司名與 EN／繁中固定同一列：公司名只用剩下的寬度 */
+@media(max-width:800px){
+  html body header .bar .logo{order:1;display:block !important;flex:1 1 0 !important;min-width:0 !important;max-width:none !important;letter-spacing:.02em !important}
+  html body header .bar .logo>span{display:inline-block;transform-origin:left center}
+  html body header .bar .rt{order:2;flex:0 0 auto !important;flex-wrap:nowrap !important}
+  html body header .bar .rt button{white-space:nowrap !important}
+}
+</style>
+<script>
+/* 依實際寬度縮小公司名（系統字體放大、Samsung 瀏覽器文字縮放時不爆框） */
+(function(){var d=document,a=d.querySelector('header .bar .logo'),t=a&&a.firstElementChild;if(!t)return;
+function fit(){t.style.removeProperty('font-size');t.style.transform='';
+if(!matchMedia('(max-width:800px)').matches)return;
+var max=a.clientWidth-8,size=parseFloat(getComputedStyle(t).fontSize);
+for(var i=0;i<20&&t.offsetWidth>max&&size>8;i++){size=Math.max(8,size*Math.min(.97,max/t.offsetWidth));t.style.setProperty('font-size',size+'px','important')}
+if(t.offsetWidth>max)t.style.transform='scale('+max/t.offsetWidth+')'}
+function later(){setTimeout(fit,60);setTimeout(fit,400)}
+['load','resize','pageshow','orientationchange','hashchange'].forEach(function(e){addEventListener(e,later)});
+d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',later)});
+if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(fit)}).observe(d.querySelector('header .bar .rt'));
+if(d.fonts)d.fonts.ready.then(later);fit()})();
+</script>
 </body>
 </html>
