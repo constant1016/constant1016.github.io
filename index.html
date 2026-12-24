@@ -1998,7 +1998,7 @@ html body[data-lang="zh"] #hero .cv-p .zh{display:block}
 </head>
 <body data-lang="zh" data-view="home">
 <header><div class="bar">
-<a class="logo" href="#hero">CONSTANT FORTUNE</a>
+<a class="logo" href="#hero"><span>CONSTANT FORTUNE</span></a>
 <nav aria-label="Main">
 <button type="button" class="ddb" aria-haspopup="true" aria-expanded="false" aria-controls="ddm-products"><span class="zh">產品項目</span><span class="en">Products</span></button>
 <a href="#markets"><span class="zh">全球版圖</span><span class="en">Global Reach</span></a>
@@ -2426,5 +2426,17 @@ addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;later()}}
 d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',later)});
 if(d.fonts)d.fonts.ready.then(later);later()})();
 </script>
+<style id="logo-scale">
+/* 手機／平板直向：左上角公司名隨系統字體大小與螢幕寬度縮放 */
+@media(max-width:900px){
+  html body header .bar .logo{font-size:medium !important;line-height:1.3}
+  /* iOS：跟隨「設定 > 螢幕顯示與亮度 > 文字大小」 */
+  @supports (-webkit-touch-callout:none){
+    @supports (font:-apple-system-body){html body header .bar .logo{font:-apple-system-body !important;font-family:"Playfair Display",Georgia,"Times New Roman",serif !important;font-weight:700 !important;line-height:1.3 !important}}
+  }
+  /* 系統字級 + 螢幕寬度；上限避免超出畫面 */
+  html body header .bar .logo>span{font-size:min(calc(.55em + 2.3vw),5.8vw,max(22px,1.1em));white-space:nowrap}
+}
+</style>
 </body>
 </html>
