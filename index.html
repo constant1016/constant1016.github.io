@@ -2151,7 +2151,7 @@ html body[data-lang="zh"] #hero .cv-p .zh{display:block}
 </div></section>
 
 <footer>
-<div class="fl1">© 2026 <span class="zh fnm">續發國際貿易有限公司<span class="fdot"> · </span></span>Constant Fortune International Co., Ltd. <br class="a21">All Rights Reserved.</div>
+<div class="fl1"><span class="cr">© 2026 <span class="zh fnm">續發國際貿易有限公司<span class="fdot"> · </span></span>Constant Fortune International Co., Ltd.</span> <br class="a21">All Rights Reserved.</div>
 </footer>
 <div class="mdl" id="catm" role="dialog" aria-modal="true" aria-labelledby="catt" hidden><div class="mbox"><button class="mx" id="catx" type="button" aria-label="Close">×</button><h3 id="catt"><span class="zh">索取電子型錄</span><span class="en">Request Our E-Catalog</span></h3><p class="zh">請輸入您的 Email，我們會將電子型錄連結寄給您。</p><p class="en">Enter your email and we will send you the e-catalog link.</p><form id="catf" action="https://formspree.io/f/myejnpgy" method="POST" novalidate><input type="hidden" name="_subject" value="【電子型錄索取】E-Catalog Request"><input id="cate" name="email" type="email" placeholder="Email *" aria-label="Email" autocomplete="email"><p id="cater" role="alert"></p><button class="msub" type="submit"><span class="zh">送出索取</span><span class="en">Submit Request</span></button></form><div id="catok" hidden><p class="zh">已收到您的索取需求，我們會將電子型錄連結寄給您。</p><p class="en">Request received. We will email you the e-catalog link.</p></div></div></div>
 <div class="fab">
@@ -2494,6 +2494,56 @@ function later(){setTimeout(fit,60);setTimeout(fit,400)}
 d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',later)});
 if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(fit)}).observe(d.querySelector('header .bar .rt'));
 if(d.fonts)d.fonts.ready.then(later);fit()})();
+</script>
+<style id="mobile-round-18">
+/* ===== 第十八輪（僅 ≤900px 手機版）：指定文字不折行、不爆框；大標放大；首頁上方間距縮短 ===== */
+@media(max-width:900px){
+  html body footer .fl1 .cr{display:inline-block;white-space:nowrap !important}
+  html body #products h2>.zh,
+  html body #values .card h3>.zh,
+  html body #about .ab-tag,html body #about .ab-tag *,
+  html body #gallery a.btn,html body #gallery a.btn *,
+  html body #contact .fnote>span{white-space:nowrap !important;word-break:keep-all !important;overflow-wrap:normal !important}
+  html body #products h2>.zh br{display:inline !important}
+  /* 首頁：導覽列與「台灣彰化」的距離縮短 */
+  html body[data-view="home"] #hero{padding-top:var(--hh,92px) !important}
+  html body[data-view="home"] #hero .cv-stage{padding-top:14px !important}
+}
+</style>
+<script>
+/* 依實際顯示寬度調整字級（含 iOS 放大、Android 系統字體放大） */
+(function(){var d=document,done=[],t1,t2;
+function inner(e){var c=getComputedStyle(e);return e.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)}
+function textW(e){var r=d.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width}
+function set(e,s){e.style.setProperty('font-size',s+'px','important');done.push(e)}
+/* 可用寬度：往上找第一個區塊容器，扣掉文字元素本身的內距 */
+function avail(e){var p=e.parentElement;while(p&&(getComputedStyle(p).display==='inline'||p.classList.contains('ab-tag')))p=p.parentElement;
+var c=getComputedStyle(e),own=parseFloat(c.paddingLeft)+parseFloat(c.paddingRight)+parseFloat(c.borderLeftWidth)+parseFloat(c.borderRightWidth);
+return Math.min(inner(p)-(e.classList.contains("ab-tag")?32:0),d.documentElement.clientWidth-24)-own-2}
+/* target：希望的字級（不填＝沿用原本字級，只在放不下時縮小） */
+function fit(q,target,same){var els=[].filter.call(d.querySelectorAll(q),function(e){return e.getClientRects().length}),sizes=[];
+els.forEach(function(e){var kids=e.querySelectorAll('.zh,.en');
+var s=target||parseFloat(getComputedStyle([].filter.call(kids,function(k){return k.getClientRects().length})[0]||e).fontSize);
+[].forEach.call(kids,function(k){set(k,s);k.style.setProperty('font-size','inherit','important')});
+set(e,s);
+for(var i=0;i<12;i++){var w=textW(e),m=avail(e);if(w<=m||s<=7||m<=0)break;s=Math.max(7,s*Math.min(.97,m/w));set(e,s)}
+sizes.push(s)});
+if(same&&els.length){var min=Math.min.apply(null,sizes);els.forEach(function(e){set(e,min)})}}
+function run(){while(done.length)done.pop().style.removeProperty('font-size');
+if(!matchMedia('(max-width:900px)').matches)return;
+var w=d.documentElement.clientWidth;
+fit('footer .fl1 .cr');
+fit('#products h2>.zh',Math.min(38,w*.1));
+fit('#values .card h3>.zh',Math.min(32,w*.08),true);
+fit('#about .ab-tag');
+fit('#gallery a.btn');
+fit('#contact .fnote>span')}
+function later(){clearTimeout(t1);clearTimeout(t2);t1=setTimeout(run,300);t2=setTimeout(run,900)}
+var lw=innerWidth;
+addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;later()}});
+['load','pageshow','hashchange','orientationchange'].forEach(function(e){addEventListener(e,later)});
+d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',later)});
+if(d.fonts)d.fonts.ready.then(later);later()})();
 </script>
 </body>
 </html>
