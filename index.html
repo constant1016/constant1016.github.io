@@ -2191,6 +2191,12 @@ html body .pop #pv{min-width:0;overflow:hidden}
 </style>
 <style id="one-page">html body[data-lang="en"] #p-hardware h3.one,html body[data-lang="en"] #p-hardware h3.one .en{white-space:normal!important}</style>
 <style id="wrap-hardware">html body #products #p-hardware h3.one,html body #products #p-hardware h3.one .zh,html body #ptable h4.wrapzh.wrapzh,html body #ptable h4.wrapzh.wrapzh .zh,html body #ddm-products a[href="#p-hardware"] .zh{white-space:normal!important;word-break:keep-all!important;overflow-wrap:break-word!important}</style>
+<style id="android-en">
+html.android body[data-lang="en"] :is(p,li,p *,li *):not(#_a#_b){letter-spacing:0 !important}
+html.android body[data-lang="en"] :is(p:not(.cv-en),li,blockquote):not(#_a#_b),
+html.android body[data-lang="en"] :is(p:not(.cv-en),li,blockquote) .en:not(#_a#_b){line-height:1.38 !important}
+</style>
+<script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('android')</script>
 </head>
 <body data-lang="zh" data-view="home">
 <header><div class="bar">
