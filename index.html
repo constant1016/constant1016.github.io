@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<style>html.wait body{opacity:0}</style>
-<script>/* 排版與字型就緒後才顯示，避免載入時文字忽大忽小；最久 2.5 秒一定顯示 */
+<style>html.wait #hero :is(.cv-k,.cv-t,.cv-en,.cv-sub,.cv-p,.cv-st,.cv-btn){opacity:0}</style>
+<script>/* 首頁文字等排版就緒再顯示（背景立即顯示）；最久 0.8 秒一定顯示 */
 (function(){var r=document.documentElement;r.classList.add('wait');
 function show(){r.classList.remove('wait')}
-setTimeout(show,2500);
+setTimeout(show,800);
 document.addEventListener('DOMContentLoaded',function(){var f=document.fonts&&document.fonts.ready;
-function go(){setTimeout(show,250)}
+function go(){setTimeout(show,200)}
 if(f)f.then(go,go);else go()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="google-site-verification" content="AZrx_biIqaIc1T2dEeViszggP8QnxHvL7ZNNFsYydJ4" />
